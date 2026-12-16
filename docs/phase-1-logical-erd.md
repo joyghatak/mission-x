@@ -1,30 +1,33 @@
 # Mission X — Phase 1 Logical ERD
 
-**Approved logical baseline.** Release 1 Group A contains 12 tables. Release 2 Group B contains 8 tables plus a `public_reviews` view. Group B is design-only and is not part of the first migration.
+**Baseline:** Approved logical design incorporating the five PostgreSQL corrections.\
+**Release 1:** Group A, 12 base tables.\
+**Release 2:** Group B, 8 base tables plus `public_reviews` view.\
+**Not a deployment claim:** this is a design artifact; see the migration runbook for validation status.
 
-## Group A — Release 1 (12 tables)
+## 1. Group A — Release 1 tables
 
-| Table | Key / purpose |
-|---|---|
-| `institutions` | Campus catalogue; referenced by profiles. |
-| `profiles` | One-to-one with `auth.users`; name, phone sync, institution and verification status. |
-| `user_roles` | Composite key `(user_id, role)`; multi-role accounts. |
-| `properties` | Physical building/property; owner, type, rental mode and public-safe location. |
-| `property_private_details` | One-to-one by `property_id`; exact address/coordinates, private notes and owner contact. |
-| `listing_units` | Rental offer under a property; rent basis, inventory, policies, gender rules and rollups. |
-| `property_photos` | Property photo metadata; draft private storage, approved public copy. |
-| `amenities` | Controlled amenity catalogue. |
-| `property_amenities` | Property/amenity junction. |
-| `meal_plans` | Multiple meal tiers per listing unit, sharing one inventory pool. |
-| `charge_items` | Fixed/range/variable charges per listing unit. |
-| `contact_inquiries` | Student inquiry to a listing unit; contact snapshot and consent. |
+| Table | Primary key | Core relationships / purpose |
+|---|---|---|
+| `institutions` | `id` | Campus catalogue; referenced by `profiles.institution_id`. |
+| `profiles` | `id` (= `auth.users.id`) | Application profile, phone sync, institution, student verification status. |
+| `user_roles` | (`user_id`, `role`) | One user may hold student, owner and/or admin roles. |
+| `properties` | `id` | Physical property; owned by `profiles`; has property type, rental mode and public-safe location. |
+| `property_private_details` | `property_id` | One-to-one exact address, exact coordinates, private notes and owner contact details. |
+| `listing_units` | `id` | Rental offering under a property; inventory, rent basis, service policy, gender policy and price rollups. |
+| `property_photos` | `id` | Photo metadata for one property; draft in private bucket, approved copy in public bucket. |
+| `amenities` | `id` | Controlled amenity catalogue. |
+| `property_amenities` | (`property_id`, `amenity_id`) | Property/amenity many-to-many link. |
+| `meal_plans` | `id` | Optional selectable meal tiers belonging to a listing unit; no additional inventory. |
+| `charge_items` | `id` | Mandatory/optional and fixed/range/variable charges belonging to a listing unit. |
+| `contact_inquiries` | `id` | Student inquiry for a listing unit; snapshots name and consented phone. |
 
-## Group A relationships
+## 2. Group A relationship diagram
 
 ```mermaid
 erDiagram
   AUTH_USERS ||--|| PROFILES : "1:1"
-  PROFILES ||--o{ USER_ROLES : "roles"
+  PROFILES ||--o{ USER_ROLES : "has roles"
   INSTITUTIONS o|--o{ PROFILES : "institution"
   PROFILES ||--o{ PROPERTIES : "owns"
   PROPERTIES ||--|| PROPERTY_PRIVATE_DETAILS : "private details"
@@ -38,36 +41,59 @@ erDiagram
   LISTING_UNITS ||--o{ CONTACT_INQUIRIES : "inquiry target"
 ```
 
-## Group B — Release 2 (8 tables)
+## 3. Group B — Release 2 tables
 
-| Table | Purpose |
-|---|---|
-| `student_verifications` | Institution/student evidence submissions. |
-| `stay_verification_requests` | Evidence applications for a particular listing unit. |
-| `verified_stays` | Approved stay with direct `property_id`, `listing_unit_id` and immutable `unit_snapshot`. |
-| `reviews` | One review per verified stay; direct, validated `property_id`; private stay link. |
-| `review_revisions` | Restricted append-only edit/moderation history. |
-| `owner_responses` | At most one response per review; private owner linkage. |
-| `reports` | Private reports against allow-listed target types. |
-| `moderation_records` | Append-only admin decision/audit log. |
+| Table | Primary key | Core relationships / purpose |
+|---|---|---|
+| `student_verifications` | `id` | Student evidence submissions; references student and institution. |
+| `stay_verification_requests` | `id` | Student claim/evidence for one listing unit. |
+| `verified_stays` | `id` | One approved record per request; direct `property_id` and `listing_unit_id`; immutable `unit_snapshot`. |
+| `reviews` | `id` | One per verified stay; direct `property_id`; private `verified_stay_id` linkage. |
+| `review_revisions` | `id` | Restricted append-only edit/moderation history for reviews. |
+| `owner_responses` | `id` | At most one response per review; direct property relationship and private owner link. |
+| `reports` | `id` | Private report against an allow-listed target type/ID. |
+| `moderation_records` | `id` | Append-only administrative decision/audit record. |
 
-`public_reviews` is a view, not a ninth Group B table. It exposes published review content only and excludes reviewer identity, `verified_stay_id`, request IDs and proof paths.
+`public_reviews` is a view, not a base table. It exposes approved review content and safe public fields only; it must not reveal `verified_stay_id`, `student_id`, reviewer contact details or proof paths. `security_invoker = true` and base-table grants/RLS are required together.
 
-## Key constraints
+## 4. Group B relationship diagram
 
-- `properties` has `property_type`: `pg`, `flat`, `residential_mess`; `rental_mode`: `entire_property`, `sub_units`.
-- `listing_units.rental_basis`: `per_bed`, `per_room`, `entire_property`. `gender_policy`, `notice_period_days` and `lock_in_months` live on the listing unit because terms may differ within one property.
-- `listing_units.property_id` is a simple FK. Active-only mode alignment is enforced by parent-locking triggers. Archived units retain historical basis and do not block mode switching.
-- Entire-property mode allows one active entire-property unit with inventory 1. Sub-units mode allows active per-bed/per-room units. Physical overlap between sub-unit offers still requires owner declaration and moderation.
-- `available_inventory = total_inventory - occupied_inventory` is generated. Price rollups are PostgreSQL-managed.
-- Per-bed inventory assumes one student per bed; `expected_occupants = 1`. Room-sharing size is separate.
-- Shared physical beds require explicit disclosure and trusted manual approval before publication.
-- One active default meal plan maximum per listing unit. Student-arranged food has no active meal plan; included food has a zero-extra default plan.
-- Charge basis conversion is explicit: per-bed/per-room divides by room-sharing size; per-room/per-person multiplies by expected occupants; entire-property/per-room is rejected; other accepted combinations apply directly.
-- Annual charges contribute 1/12 to monthly comparison; full annual amount enters move-in cash only when `due_at_move_in = true`. Monthly charges enter first-month move-in cash; one-time charges count only when due at move-in.
-- Direct `property_id` on `verified_stays` and `reviews` is validated against related records.
-- Reviews are unique per verified stay. Public review access must withhold identity columns at both view and base-table grant/RLS layers.
+```mermaid
+erDiagram
+  PROFILES ||--o{ STUDENT_VERIFICATIONS : "submits"
+  INSTITUTIONS ||--o{ STUDENT_VERIFICATIONS : "institution"
+  PROFILES ||--o{ STAY_VERIFICATION_REQUESTS : "submits"
+  LISTING_UNITS ||--o{ STAY_VERIFICATION_REQUESTS : "concerns"
+  STAY_VERIFICATION_REQUESTS ||--o| VERIFIED_STAYS : "approved as"
+  PROFILES ||--o{ VERIFIED_STAYS : "student stay"
+  PROPERTIES ||--o{ VERIFIED_STAYS : "property"
+  LISTING_UNITS ||--o{ VERIFIED_STAYS : "unit"
+  VERIFIED_STAYS ||--o| REVIEWS : "one review"
+  PROPERTIES ||--o{ REVIEWS : "review index"
+  REVIEWS ||--o{ REVIEW_REVISIONS : "history"
+  REVIEWS ||--o| OWNER_RESPONSES : "one response"
+  PROPERTIES ||--o{ OWNER_RESPONSES : "response property"
+  PROFILES ||--o{ REPORTS : "reports"
+  REPORTS ||--o{ MODERATION_RECORDS : "moderated by"
+```
 
-## Migration boundary
+## 5. Critical keys, rules and invariants
 
-Group A is the first migration. Group B is a later migration after Release 1. The implementation migration is stored at `supabase/migrations/20261215000100_core_marketplace.sql` in the supplied Phase 1 package.
+- Every `profiles.id` references `auth.users.id`; roles use `(user_id, role)` as a composite primary key.
+- `property_private_details.property_id` is both its primary key and a foreign key to `properties.id` (one-to-one).
+- `listing_units.property_id` uses a simple FK. Active-only rental-mode compatibility is checked by a trigger that locks the parent property row; archived units retain their historic `rental_basis` and do not block later mode conversion.
+- Entire-property mode permits one active `entire_property` listing unit with inventory 1. Sub-unit mode permits active `per_bed` or `per_room` offers. The database cannot detect physically overlapping rooms/beds when no individual inventory records exist; owners and moderation must check this in v1.
+- `available_inventory` is generated as `total_inventory - occupied_inventory`. Pricing rollups are updated by PostgreSQL functions/triggers, not by browser code.
+- Per-bed listings assume one occupant per inventory item. `expected_occupants` on a per-bed offer is therefore 1; room-sharing size describes the physical room, not the number sharing a bed.
+- `shared_double_bed` must explicitly set `people_per_bed = 2`; publication requires trusted manual approval. Other furnished sleeping arrangements cannot claim more than one person per bed.
+- One active default meal plan maximum per unit. `student_arranged` has no active meal plan. Included food has an active default plan with zero incremental cost.
+- `charge_basis` conversion is explicit: per-bed/per-room divides by `room_sharing_size`; per-room/per-person multiplies by `expected_occupants`; entire-property/per-room is rejected; accepted remaining combinations apply directly to the advertised unit.
+- Annual charges contribute one-twelfth to the monthly comparison. They contribute their full amount to move-in cash only when `due_at_move_in = true`. Monthly recurring charges are included in first-month move-in cash; one-time charges count only when due at move-in.
+- Public listing data uses safe views. Exact addresses and owner contacts are separated. Profiles are self-readable; owner sees only consented inquiry contact snapshots.
+- Public listing photos are approved before copying into a public bucket with random UUID object names. Student and stay proofs use private buckets in Release 2.
+- `verified_stays.property_id` and `reviews.property_id` are direct indexed relationships, checked against the associated listing unit/stay by trusted triggers.
+- Reviews are unique per verified stay. The public view strips identity-bearing keys, and the base table must deny reviewer-linkage columns to owner/anonymous API roles.
+
+## 6. DDL source of truth
+
+The Group A DDL is `supabase/migrations/20261215000100_core_marketplace.sql`. Group B definitions are documented in `phase-1-group-b-design.md` and will be implemented in a later migration. Do not copy the Group B tables into the first Release 1 migration.
