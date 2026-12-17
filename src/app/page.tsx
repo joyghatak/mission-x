@@ -94,7 +94,7 @@ export default function Home() {
           </h1>
 
           <p className="mt-7 max-w-lg text-base leading-8 text-[#64746c] sm:text-lg">
-            Finding student accommodation shouldn't be complicated.
+            Finding student accommodation shouldn&apos;t be complicated.
             Discover PGs, flats and shared spaces around the places
             that matter to you.
           </p>
@@ -272,12 +272,12 @@ export default function Home() {
           </div>
           <p className="max-w-sm text-sm leading-7 text-[#718078]">
             Begin with the student communities and neighbourhoods around
-            Kolkata's academic hubs.
+            Kolkata&apos;s academic hubs.
           </p>
         </div>
 
         <div className="mt-9 grid gap-4 md:grid-cols-3">
-          {campusAreas.map((area, index) => (
+          {campusAreas.map((area) => (
             <button
               key={area.name}
               type="button"
