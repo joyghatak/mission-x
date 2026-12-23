@@ -8,7 +8,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
-select plan(37);
+select plan(47);
 
 -- ---------------------------------------------------------------------------
 -- Group A: all 12 Release 1 base tables must exist.
@@ -158,6 +158,50 @@ select ok(
       and column_name in ('created_at', 'updated_at')
   ),
   'public_listing_units excludes internal record timestamps'
+);
+
+-- ---------------------------------------------------------------------------
+-- API privilege boundaries for sensitive data and trusted RPCs.
+-- ---------------------------------------------------------------------------
+select ok(
+  not has_table_privilege('anon', 'public.property_private_details', 'SELECT'),
+  'anonymous role cannot read exact property addresses or owner contact details'
+);
+select ok(
+  not has_table_privilege('anon', 'public.profiles', 'SELECT'),
+  'anonymous role cannot read student profiles'
+);
+select ok(
+  not has_table_privilege('anon', 'public.user_roles', 'SELECT'),
+  'anonymous role cannot read role assignments'
+);
+select ok(
+  not has_column_privilege('anon', 'public.properties', 'owner_id', 'SELECT'),
+  'anonymous role cannot select property owner_id'
+);
+select ok(
+  not has_column_privilege('anon', 'public.listing_units', 'occupied_inventory', 'SELECT'),
+  'anonymous role cannot select internal occupied inventory'
+);
+select ok(
+  not has_function_privilege('anon', 'public.create_contact_inquiry(uuid,text,boolean)', 'EXECUTE'),
+  'anonymous role cannot execute the contact inquiry RPC'
+);
+select ok(
+  not has_function_privilege('anon', 'public.request_owner_role()', 'EXECUTE'),
+  'anonymous role cannot request an owner role'
+);
+select ok(
+  not has_function_privilege('anon', 'private.has_role(uuid,public.app_role)', 'EXECUTE'),
+  'anonymous role cannot probe arbitrary user role membership'
+);
+select ok(
+  has_table_privilege('anon', 'public.public_properties', 'SELECT'),
+  'anonymous role can select the public-safe properties view'
+);
+select ok(
+  has_table_privilege('anon', 'public.public_listing_units', 'SELECT'),
+  'anonymous role can select the public-safe listing units view'
 );
 
 -- ---------------------------------------------------------------------------
