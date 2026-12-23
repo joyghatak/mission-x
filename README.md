@@ -19,6 +19,7 @@ Mission X helps students discover PGs, flats and shared accommodation around col
 
 - Next.js App Router application with TypeScript and Tailwind CSS.
 - Initial Mission X landing page with campus-area selection and search-form UI.
+- Supabase SSR browser/server client helpers and request-session refresh proxy.
 - Supabase PostgreSQL Group A schema for the core marketplace.
 - Row Level Security (RLS), database guard functions/triggers and public-safe listing views.
 - Private draft and public approved-photo storage buckets.
@@ -106,6 +107,7 @@ Run these before committing application changes:
 npm run lint
 npx tsc --noEmit
 npm run build
+npm run db:test
 ```
 
 The repository's ESLint configuration excludes the generated local Next.js/editor runtime directory under `.github/modernize/.runtime/`; generated tooling is not part of the application source.
