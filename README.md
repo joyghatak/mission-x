@@ -26,7 +26,7 @@ Mission X helps students discover PGs, flats and shared accommodation around col
 
 ### Not yet implemented in the Next.js application
 
-- Supabase client integration.
+- Supabase SSR browser/server client helpers and session-refresh proxy.
 - Student sign-up, sign-in and profile flows.
 - Live property search, filters and property-detail pages.
 - Owner dashboard and listing create/edit/photo-management screens.
@@ -46,7 +46,7 @@ The homepage search controls are currently a frontend prototype. They do not que
 | File storage | Supabase Storage |
 | Database access control | PostgreSQL RLS and narrowly scoped database functions |
 
-The Supabase database migrations and policies are in this repository. The Next.js application has not yet been connected to Supabase; application credentials and client helpers will be added as part of that integration.
+The Supabase database migrations and policies are in this repository. SSR client helpers and a session-refresh proxy are present; full student and owner workflows and live database-backed discovery are still being implemented.
 
 ## Repository structure
 
@@ -57,14 +57,18 @@ mission-x/
 │   ├── phase-1-group-b-design.md
 │   ├── phase-1-logical-erd.md
 │   ├── phase-1-migration-runbook.md
-│   └── phase-1-rls-matrix.md
+│   ├── phase-1-rls-matrix.md
+│   └── database-testing-and-examples.md
 ├── src/
 │   └── app/
 │       ├── globals.css
 │       ├── layout.tsx
 │       └── page.tsx
 ├── supabase/
-│   └── migrations/
+│   ├── examples/
+│   ├── migrations/
+│   ├── tests/
+│   └── seed.sql
 ├── eslint.config.mjs
 ├── next.config.ts
 ├── package.json
@@ -120,7 +124,7 @@ Important principles:
 - Never expose a Supabase service-role key in browser code or commit secrets.
 - Apply future database changes as new forward migrations; do not edit an already-applied migration.
 
-See [the migration runbook](docs/phase-1-migration-runbook.md) and [the RLS matrix](docs/phase-1-rls-matrix.md) before changing database access rules.
+See [the migration runbook](docs/phase-1-migration-runbook.md), [the RLS matrix](docs/phase-1-rls-matrix.md), and the [database testing guide](docs/database-testing-and-examples.md) before changing database access rules.
 
 ## Product releases
 
@@ -153,6 +157,7 @@ The development project contains a fictional demonstration property and AI-gener
 - [Core workflows](docs/phase-1-core-workflows.md)
 - [Release 2 design](docs/phase-1-group-b-design.md)
 - [Migration runbook and validation status](docs/phase-1-migration-runbook.md)
+- [Database testing and SQL examples](docs/database-testing-and-examples.md)
 
 ## Maintainer
 
