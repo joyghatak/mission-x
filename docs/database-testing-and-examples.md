@@ -40,14 +40,16 @@ npx supabase stop
 
 ## What the automated tests cover
 
-The pgTAP suite currently contains 37 assertions:
+The pgTAP suite currently contains 47 assertions:
 
 1. All 12 Release 1 Group A base tables exist.
 2. Row Level Security is enabled on all 12 tables.
 3. Both public-safe views exist and use `security_invoker = true`.
 4. Public views omit selected private identity, exact-address, internal-inventory, moderation and timestamp columns.
-5. The private charge-normalization function correctly converts per-room and per-person charges for per-bed, per-room and entire-property offerings.
-6. A per-room charge is rejected for an entire-property listing.
+5. Anonymous API grants do not expose private addresses, profiles, role assignments, owner IDs or internal occupied inventory.
+6. Inquiry and owner-role RPCs are not executable by anonymous users; public-safe views are selectable.
+7. The private charge-normalization function correctly converts per-room and per-person charges for per-bed, per-room and entire-property offerings.
+8. A per-room charge is rejected for an entire-property listing.
 
 These are schema-contract and deterministic function tests. They do **not** prove that every policy behaves correctly for anonymous, student, owner and admin JWTs. Continue to follow the RLS matrix and runbook for identity-scoped access tests, Storage tests, concurrent inquiry-limit tests and trusted workflow checks.
 
