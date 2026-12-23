@@ -19,11 +19,13 @@ Prerequisites: Docker Desktop running and the Supabase CLI available through thi
 From the repository root in PowerShell:
 
 ```powershell
-npx supabase start
-npx supabase db reset
-npx supabase test db
+npm run db:start
+npm run db:reset:local
+npm run db:test
 npx supabase status
 ```
+
+Equivalent Supabase CLI commands are `npx supabase start`, `npx supabase db reset` and `npx supabase test db`. The npm scripts are convenience aliases; they do not link or target a hosted project.
 
 - `supabase start` starts the local Supabase stack.
 - `supabase db reset` recreates the **local** database, applies migrations in timestamp order and loads `supabase/seed.sql` because the project config points to that seed file.
@@ -35,7 +37,7 @@ npx supabase status
 Stop the local stack when finished:
 
 ```powershell
-npx supabase stop
+npm run db:stop
 ```
 
 ## What the automated tests cover
