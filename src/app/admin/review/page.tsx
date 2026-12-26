@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
@@ -5,7 +6,7 @@ import { reviewPropertyListingAction, reviewStudentVerificationAction } from "@/
 
 export const metadata: Metadata = { title: "Administrator review" };
 
-export default async function AdminReviewPage({
+async function AdminReviewPageContent({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -131,5 +132,14 @@ export default async function AdminReviewPage({
         </div>
       </div>
     </section>
+  );
+}
+
+
+export default function AdminReviewPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  return (
+    <Suspense fallback={<div className="mx-auto max-w-5xl px-5 py-16 text-sm text-muted">Loading administrator review queue…</div>}>
+      <AdminReviewPageContent searchParams={searchParams} />
+    </Suspense>
   );
 }

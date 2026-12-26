@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
@@ -7,7 +8,7 @@ export const metadata: Metadata = { title: "Owner enquiries" };
 
 const statuses = ["new", "seen", "responded", "closed"];
 
-export default async function OwnerInquiriesPage({
+async function OwnerInquiriesPageContent({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -90,5 +91,14 @@ export default async function OwnerInquiriesPage({
         })}
       </div>
     </section>
+  );
+}
+
+
+export default function OwnerInquiriesPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  return (
+    <Suspense fallback={<div className="mx-auto max-w-5xl px-5 py-16 text-sm text-muted">Loading owner enquiries…</div>}>
+      <OwnerInquiriesPageContent searchParams={searchParams} />
+    </Suspense>
   );
 }

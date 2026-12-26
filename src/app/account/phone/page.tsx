@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
@@ -14,7 +15,7 @@ const messages: Record<string, string> = {
   "otp-invalid": "That code is invalid or expired. Request another code and try again.",
 };
 
-export default async function VerifyPhonePage({
+async function VerifyPhoneContent({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -62,5 +63,14 @@ export default async function VerifyPhonePage({
         <p className="mt-6 text-xs leading-6 text-muted">SMS verification requires Phone Auth and a working SMS provider to be configured in Supabase. Standard SMS charges and provider limits may apply.</p>
       </div>
     </section>
+  );
+}
+
+
+export default function VerifyPhonePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  return (
+    <Suspense fallback={<div className="mx-auto max-w-5xl px-5 py-16 text-sm text-muted">Loading phone verification…</div>}>
+      <VerifyPhoneContent searchParams={searchParams} />
+    </Suspense>
   );
 }

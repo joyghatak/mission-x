@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
@@ -14,7 +15,7 @@ const statusLabels: Record<string, string> = {
   withdrawn: "Withdrawn",
 };
 
-export default async function InquiriesPage({
+async function InquiriesPageContent({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -95,5 +96,14 @@ export default async function InquiriesPage({
         })}
       </div>
     </section>
+  );
+}
+
+
+export default function InquiriesPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  return (
+    <Suspense fallback={<div className="mx-auto max-w-5xl px-5 py-16 text-sm text-muted">Loading your enquiries…</div>}>
+      <InquiriesPageContent searchParams={searchParams} />
+    </Suspense>
   );
 }

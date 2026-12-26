@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
@@ -14,7 +15,7 @@ const messages: Record<string, string> = {
   save: "The verification request could not be saved. Please try again.",
 };
 
-export default async function StudentVerificationPage({
+async function StudentVerificationContent({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -75,5 +76,14 @@ export default async function StudentVerificationPage({
         ) : <p className="mt-7 rounded-xl bg-[#edf2e7] p-4 text-sm text-forest">A request is already pending. You can submit another after it has been reviewed.</p>}
       </div>
     </section>
+  );
+}
+
+
+export default function StudentVerificationPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  return (
+    <Suspense fallback={<div className="mx-auto max-w-5xl px-5 py-16 text-sm text-muted">Loading student verification…</div>}>
+      <StudentVerificationContent searchParams={searchParams} />
+    </Suspense>
   );
 }

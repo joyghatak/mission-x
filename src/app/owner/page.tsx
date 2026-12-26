@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
@@ -37,7 +38,7 @@ const statusLabel: Record<string, string> = {
   archived: "Archived",
 };
 
-export default async function OwnerPage({
+async function OwnerPageContent({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -231,5 +232,14 @@ export default async function OwnerPage({
         </>
       )}
     </section>
+  );
+}
+
+
+export default function OwnerPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  return (
+    <Suspense fallback={<div className="mx-auto max-w-5xl px-5 py-16 text-sm text-muted">Loading owner workspace…</div>}>
+      <OwnerPageContent searchParams={searchParams} />
+    </Suspense>
   );
 }
