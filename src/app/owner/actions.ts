@@ -160,7 +160,7 @@ export async function uploadOwnerPhotosAction(formData: FormData) {
     const extension = extensionByType[file.type];
 
     if (!extension || file.size > 10 * 1024 * 1024) {
-      if (uploadedPaths.length) await supabase.storage.from("draft-property-photos").remove(uploadedPaths);
+      // Keep earlier successful uploads because their property_photos rows already exist.
       redirect("/owner?error=invalid-photo");
     }
 
@@ -172,7 +172,7 @@ export async function uploadOwnerPhotosAction(formData: FormData) {
     });
 
     if (upload.error) {
-      if (uploadedPaths.length) await supabase.storage.from("draft-property-photos").remove(uploadedPaths);
+      // Keep earlier successful uploads and their metadata rows intact.
       redirect("/owner?error=photo-upload");
     }
 
@@ -189,7 +189,9 @@ export async function uploadOwnerPhotosAction(formData: FormData) {
     });
 
     if (insert.error) {
-      await supabase.storage.from("draft-property-photos").remove(uploadedPaths);
+      // Remove only the current file, which has no metadata row; retain earlier
+      // successful uploads so they remain reviewable and do not become broken rows.
+      await supabase.storage.from("draft-property-photos").remove([path]);
       redirect("/owner?error=photo-save");
     }
   }
