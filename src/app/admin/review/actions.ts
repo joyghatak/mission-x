@@ -44,17 +44,23 @@ export async function reviewPropertyListingAction(formData: FormData) {
   const supabase = await requireAdmin();
 
   if (decision === "approved") {
-    const { data: photoRows, error: photoError } = await supabase
-      .from("property_photos")
-      .select("id, storage_path, caption, sort_order, is_primary")
-      .eq("property_id", propertyId)
-      .eq("bucket_id", "draft-property-photos")
-      .eq("status", "draft")
-      .order("sort_order", { ascending: true });
+    const [{ data: photoRows, error: photoError }, { data: alreadyApproved, error: approvedError }] = await Promise.all([
+      supabase.from("property_photos")
+        .select("id, storage_path, caption, sort_order, is_primary")
+        .eq("property_id", propertyId)
+        .eq("bucket_id", "draft-property-photos")
+        .eq("status", "draft")
+        .order("sort_order", { ascending: true }),
+      supabase.from("property_photos")
+        .select("id")
+        .eq("property_id", propertyId)
+        .eq("bucket_id", "property-photos")
+        .eq("status", "approved"),
+    ]);
 
-    if (photoError || !photoRows?.length) redirect("/admin/review?error=photos-required");
+    if (photoError || approvedError || (!photoRows?.length && !alreadyApproved?.length)) redirect("/admin/review?error=photos-required");
 
-    for (const photo of photoRows) {
+    for (const photo of photoRows ?? []) {
       const { data: imageFile, error: downloadError } = await supabase
         .storage.from("draft-property-photos").download(photo.storage_path);
       if (downloadError || !imageFile) redirect("/admin/review?error=photo-download");

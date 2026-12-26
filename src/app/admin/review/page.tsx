@@ -22,7 +22,7 @@ export default async function AdminReviewPage({
       .select("id, user_id, institution_id, proof_object_path, submitted_at")
       .eq("status", "pending_review").order("submitted_at", { ascending: true }).limit(100),
     supabase.from("properties")
-      .select("id, owner_id, title, property_type, locality, city, state, publication_status, created_at")
+      .select("id, title, property_type, locality, city, state, publication_status, created_at")
       .eq("publication_status", "pending_review").order("submitted_at", { ascending: true }).limit(100),
   ]);
 
@@ -41,7 +41,6 @@ export default async function AdminReviewPage({
   ]);
 
   const institutionMap = new Map((institutions.data ?? []).map((row) => [row.id, row.name + " · " + row.city]));
-  const profileMap = new Map((profiles.data ?? []).map((row) => [row.id, row.display_name]));
   const privateMap = new Map((privateDetails.data ?? []).map((row) => [row.property_id, row]));
   const photosByProperty = new Map<string, typeof photoRows.data>();
   for (const photo of photoRows.data ?? []) {
@@ -53,6 +52,11 @@ export default async function AdminReviewPage({
   const verificationCards = await Promise.all(verificationRows.map(async (request) => {
     const { data } = await supabase.storage.from("student-verification-proofs").createSignedUrl(request.proof_object_path, 600);
     return { request, proofUrl: data?.signedUrl ?? null };
+  }));
+  const draftPhotoPreviews = new Map<string, string[]>();
+  await Promise.all((photoRows.data ?? []).filter((photo) => photo.bucket_id === "draft-property-photos" && photo.status === "draft").map(async (photo) => {
+    const { data } = await supabase.storage.from("draft-property-photos").createSignedUrl(photo.storage_path, 600);
+    if (data?.signedUrl) draftPhotoPreviews.set(photo.property_id, [...(draftPhotoPreviews.get(photo.property_id) ?? []), data.signedUrl]);
   }));
 
   const params = await searchParams;
@@ -74,7 +78,7 @@ export default async function AdminReviewPage({
         <div className="mt-4 grid gap-4 lg:grid-cols-2">
           {verificationCards.length === 0 ? <p className="rounded-2xl border border-dashed border-line p-6 text-sm text-muted">No student verification requests are waiting.</p> : verificationCards.map(({ request, proofUrl }) => (
             <article key={request.id} className="rounded-[22px] border border-line bg-paper p-5">
-              <h3 className="font-bold text-forest">{profileMap.get(request.user_id) || "Student account"}</h3>
+              <h3 className="font-bold text-forest">{request.applicant_name_snapshot || "Student account"}</h3>
               <p className="mt-1 text-sm text-muted">{institutionMap.get(request.institution_id) || "Institution"}</p>
               <p className="mt-2 text-xs text-muted">Submitted {new Date(request.submitted_at).toLocaleString("en-IN")}</p>
               {proofUrl ? <a href={proofUrl} target="_blank" rel="noreferrer" className="mt-4 inline-flex text-sm font-bold text-moss underline">Open private evidence ↗</a> : <p className="mt-4 text-xs text-[#8b3e32]">Evidence preview unavailable.</p>}
@@ -95,6 +99,7 @@ export default async function AdminReviewPage({
             const propertyUnits = (units.data ?? []).filter((unit) => unit.property_id === property.id);
             const photos = photosByProperty.get(property.id) ?? [];
             const draftPhotoCount = photos.filter((photo) => photo.bucket_id === "draft-property-photos" && photo.status === "draft").length;
+            const approvedPhotoCount = photos.filter((photo) => photo.bucket_id === "property-photos" && photo.status === "approved").length;
             return (
               <article key={property.id} className="rounded-[22px] border border-line bg-paper p-5 sm:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
@@ -112,11 +117,12 @@ export default async function AdminReviewPage({
                   <div className="rounded-xl bg-cream/70 p-4 text-sm">
                     <h4 className="font-bold text-ink">Rental options</h4>
                     {propertyUnits.map((unit) => <p key={unit.id} className="mt-2 text-muted">{unit.label} · ₹{Number(unit.base_rent_inr).toLocaleString("en-IN")} · {unit.rental_basis.replaceAll("_", " ")} · {unit.available_inventory} available</p>)}
-                    <p className="mt-3 text-xs text-muted">{draftPhotoCount} private draft photo(s) awaiting approval. Only approved genuine photographs can be made public.</p>
+                    <p className="mt-3 text-xs text-muted">{draftPhotoCount} private draft photo(s) awaiting approval; {approvedPhotoCount} already approved. Only approved genuine photographs can be made public.</p>
+                    {(draftPhotoPreviews.get(property.id) ?? []).map((url) => <a key={url} href={url} target="_blank" rel="noreferrer" className="mt-3 inline-flex text-xs font-bold text-moss underline">Preview submitted photograph ↗</a>)}
                   </div>
                 </div>
                 <div className="mt-5 flex flex-wrap gap-3">
-                  <form action={reviewPropertyListingAction}><input type="hidden" name="property_id" value={property.id} /><input type="hidden" name="decision" value="approved" /><button type="submit" disabled={draftPhotoCount < 1} className="h-10 rounded-full bg-forest px-5 text-xs font-bold text-white disabled:opacity-40">Approve photos and publish</button></form>
+                  <form action={reviewPropertyListingAction}><input type="hidden" name="property_id" value={property.id} /><input type="hidden" name="decision" value="approved" /><button type="submit" disabled={draftPhotoCount < 1 && approvedPhotoCount < 1} className="h-10 rounded-full bg-forest px-5 text-xs font-bold text-white disabled:opacity-40">Approve photos and publish</button></form>
                   <form action={reviewPropertyListingAction}><input type="hidden" name="property_id" value={property.id} /><input type="hidden" name="decision" value="rejected" /><button type="submit" className="h-10 rounded-full border border-line bg-white px-5 text-xs font-bold text-[#8b3e32]">Reject listing</button></form>
                 </div>
               </article>

@@ -139,12 +139,11 @@ export async function uploadOwnerPhotosAction(formData: FormData) {
 
   const { data: property, error: propertyError } = await supabase
     .from("properties")
-    .select("id")
+    .select("id, publication_status")
     .eq("id", propertyId)
-    .eq("owner_id", user.id)
     .maybeSingle();
 
-  if (propertyError || !property) redirect("/owner?error=invalid-property");
+  if (propertyError || !property || !["draft", "rejected"].includes(property.publication_status)) redirect("/owner?error=invalid-property");
 
   const files = formData.getAll("photos").filter((item): item is File => item instanceof File && item.size > 0);
   if (files.length < 1 || files.length > 6) redirect("/owner?error=photo-count");

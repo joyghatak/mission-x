@@ -7,6 +7,7 @@ begin;
 create table public.student_verification_requests (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references public.profiles(id) on delete cascade,
+  applicant_name_snapshot text not null default 'Student',
   institution_id uuid not null references public.institutions(id) on delete restrict,
   proof_object_path text not null unique,
   status text not null default 'pending_review'
@@ -35,7 +36,7 @@ create index student_verification_review_queue_idx
 alter table public.student_verification_requests enable row level security;
 
 revoke all on public.student_verification_requests from public, anon, authenticated;
-grant select (id, user_id, institution_id, proof_object_path, status, submitted_at, reviewed_at)
+grant select (id, user_id, applicant_name_snapshot, institution_id, proof_object_path, status, submitted_at, reviewed_at)
   on public.student_verification_requests to authenticated;
 grant insert (user_id, institution_id, proof_object_path)
   on public.student_verification_requests to authenticated;
@@ -96,6 +97,11 @@ security definer
 set search_path = ''
 as $$
 begin
+  select coalesce(nullif(trim(p.display_name), ''), 'Student')
+    into new.applicant_name_snapshot
+  from public.profiles p
+  where p.id = new.user_id;
+
   if not exists (
     select 1 from public.institutions i
     where i.id = new.institution_id and i.is_active
@@ -359,7 +365,9 @@ begin
   end if;
 
   update public.properties
-  set publication_status = p_decision::public.publication_status,
+  set publication_status = case when p_decision = 'approved'
+        then 'published'::public.publication_status
+        else 'rejected'::public.publication_status end,
       published_at = case when p_decision = 'approved' then now() else null end
   where id = p_property_id
     and publication_status = 'pending_review';
