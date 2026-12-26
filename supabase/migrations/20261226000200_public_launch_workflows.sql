@@ -397,4 +397,62 @@ $$;
 revoke all on function public.review_property_listing(uuid, text) from public, anon;
 grant execute on function public.review_property_listing(uuid, text) to authenticated;
 
+
+-- Keep the photo moderation boundary in the database, not only in the UI.
+drop policy if exists property_photos_owner_insert on public.property_photos;
+create policy property_photos_owner_insert
+  on public.property_photos
+  for insert to authenticated
+  with check (
+    private.owns_property(property_id)
+    and bucket_id = 'draft-property-photos'
+    and status = 'draft'
+  );
+
+create or replace function private.guard_property_photo_moderation_update()
+returns trigger
+language plpgsql
+set search_path = ''
+as $
+begin
+  if private.is_admin() then
+    return new;
+  end if;
+
+  if new.property_id is distinct from old.property_id
+     or new.bucket_id is distinct from old.bucket_id
+     or new.storage_path is distinct from old.storage_path
+     or new.status is distinct from old.status then
+    raise exception 'Only administrators can change photo storage or moderation status';
+  end if;
+
+  return new;
+end;
+$;
+
+create trigger property_photo_moderation_guard
+before update on public.property_photos
+for each row execute function private.guard_property_photo_moderation_update();
+
+-- Owners can triage their own enquiries, but cannot withdraw or reopen them.
+drop policy if exists inquiries_owner_status_update on public.contact_inquiries;
+create policy inquiries_owner_status_update
+  on public.contact_inquiries
+  for update to authenticated
+  using (
+    exists (
+      select 1 from public.listing_units lu
+      join public.properties p on p.id = lu.property_id
+      where lu.id = listing_unit_id and private.owns_property(lu.property_id)
+    )
+  )
+  with check (
+    status in ('seen', 'responded', 'closed')
+    and exists (
+      select 1 from public.listing_units lu
+      join public.properties p on p.id = lu.property_id
+      where lu.id = listing_unit_id and private.owns_property(lu.property_id)
+    )
+  );
+
 commit;
