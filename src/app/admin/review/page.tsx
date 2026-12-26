@@ -20,7 +20,7 @@ async function AdminReviewPageContent({
 
   const [verificationResult, propertyResult] = await Promise.all([
     supabase.from("student_verification_requests")
-      .select("id, user_id, institution_id, proof_object_path, submitted_at")
+      .select("id, user_id, applicant_name_snapshot, institution_id, proof_object_path, submitted_at")
       .eq("status", "pending_review").order("submitted_at", { ascending: true }).limit(100),
     supabase.from("properties")
       .select("id, title, property_type, locality, city, state, publication_status, created_at")
@@ -33,7 +33,7 @@ async function AdminReviewPageContent({
   const userIds = [...new Set(verificationRows.map((row) => row.user_id))];
   const propertyIds = propertyRows.map((row) => row.id);
 
-  const [institutions, profiles, privateDetails, units, photoRows] = await Promise.all([
+  const [institutions, , privateDetails, units, photoRows] = await Promise.all([
     institutionIds.length ? supabase.from("institutions").select("id, name, city").in("id", institutionIds) : Promise.resolve({ data: [], error: null }),
     userIds.length ? supabase.from("profiles").select("id, display_name").in("id", userIds) : Promise.resolve({ data: [], error: null }),
     propertyIds.length ? supabase.from("property_private_details").select("property_id, exact_street_address, owner_contact_name, owner_contact_phone, owner_contact_email").in("property_id", propertyIds) : Promise.resolve({ data: [], error: null }),
