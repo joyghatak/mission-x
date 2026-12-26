@@ -24,7 +24,7 @@ async function SignUpContent({
       <div className="max-w-xl">
         <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-moss">Join the community</p>
         <h1 className="mt-4 text-4xl font-semibold tracking-[-0.06em] text-forest sm:text-5xl">A better way to find your next stay.</h1>
-        <p className="mt-5 max-w-lg text-sm leading-8 text-muted">Create a student account to keep your Mission X experience connected. Standard registration creates a student account; owner access is authorised separately.</p>
+        <p className="mt-5 max-w-lg text-sm leading-8 text-muted">Create a student account to keep your JoyPlace experience connected. Standard registration creates a student account; owner access is authorised separately.</p>
       </div>
 
       <div className="rounded-[28px] border border-line bg-paper p-6 shadow-[0_12px_40px_rgba(23,59,50,0.07)] sm:p-8">

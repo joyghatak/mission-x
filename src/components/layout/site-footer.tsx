@@ -26,7 +26,7 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h2 className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted">Mission X</h2>
+          <h2 className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted">JoyPlace</h2>
           <div className="mt-5 flex flex-col gap-3 text-sm font-medium text-ink">
             <Link href="/#how-it-works" className="transition hover:text-moss">How it works</Link>
             <Link href="/privacy" className="transition hover:text-moss">Privacy notice</Link>
@@ -40,7 +40,7 @@ export function SiteFooter() {
 
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p>© 2026 Mission X. Kolkata, West Bengal.</p>
+          <p>© 2026 JoyPlace. Kolkata, West Bengal.</p>
           <p>Clearer accommodation discovery, built around student needs.</p>
         </div>
       </div>

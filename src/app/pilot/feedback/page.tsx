@@ -30,13 +30,13 @@ async function FeedbackContent({
       <Link href="/pilot" className="text-xs font-bold text-moss hover:text-forest">← Back to pilot catalogue</Link>
       <div className="mt-8">
         <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-moss">Friends-first product test</p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-[-0.055em] text-forest sm:text-4xl">Help us improve Mission X.</h1>
+        <h1 className="mt-3 text-3xl font-semibold tracking-[-0.055em] text-forest sm:text-4xl">Help us improve JoyPlace.</h1>
         <p className="mt-4 text-sm leading-7 text-muted">Tell us what worked, what felt confusing and what you would change. Your feedback is linked to your signed-in account so pilot responses can be organised.</p>
       </div>
 
       {params.sent === "1" ? (
         <div role="status" className="mt-8 rounded-2xl border border-[#d7e3cf] bg-[#edf3e7] p-5 text-sm leading-7 text-forest">
-          Thank you. Your feedback has been saved to the Mission X pilot feedback table.
+          Thank you. Your feedback has been saved to the JoyPlace pilot feedback table.
         </div>
       ) : null}
       {params.error === "invalid" ? (
@@ -75,7 +75,7 @@ async function FeedbackContent({
         </label>
 
         <fieldset>
-          <legend className="text-sm font-bold text-ink">Would you recommend testing Mission X to another student?</legend>
+          <legend className="text-sm font-bold text-ink">Would you recommend testing JoyPlace to another student?</legend>
           <div className="mt-3 flex flex-wrap gap-3">
             <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-line px-4 py-3 text-sm text-ink has-[:checked]:border-forest has-[:checked]:bg-[#edf3e7]">
               <input type="radio" name="would_recommend" value="yes" required /> Yes
@@ -94,7 +94,7 @@ async function FeedbackContent({
 
         <button type="submit" className="inline-flex h-12 w-full items-center justify-center rounded-full bg-forest px-6 text-sm font-bold text-white transition hover:bg-forest-deep">Submit pilot feedback ↗</button>
       </form>
-      <p className="mt-5 text-xs leading-6 text-muted">Your feedback is visible to you and authorised Mission X administrators. It is not displayed publicly.</p>
+      <p className="mt-5 text-xs leading-6 text-muted">Your feedback is visible to you and authorised JoyPlace administrators. It is not displayed publicly.</p>
     </section>
   );
 }

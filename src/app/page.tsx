@@ -216,7 +216,7 @@ export default function HomePage() {
             <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-moss">A little more clarity</p>
             <h2 className="mt-3 max-w-md text-3xl font-semibold leading-tight tracking-[-0.055em] text-forest sm:text-4xl">The details matter when you’re choosing home.</h2>
             <p className="mt-5 max-w-md text-sm leading-7 text-muted">
-              Mission X puts the information students need closer to the decision, without making private details public.
+              JoyPlace puts the information students need closer to the decision, without making private details public.
             </p>
           </div>
 

@@ -23,7 +23,7 @@ async function SignInContent({
   return (
     <section className="mx-auto grid min-h-[68vh] max-w-6xl items-center gap-12 px-5 py-12 sm:px-8 lg:grid-cols-[1fr_0.8fr] lg:py-20">
       <div className="max-w-xl">
-        <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-moss">Your Mission X account</p>
+        <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-moss">Your JoyPlace account</p>
         <h1 className="mt-4 text-4xl font-semibold tracking-[-0.06em] text-forest sm:text-5xl">Welcome back.</h1>
         <p className="mt-5 max-w-lg text-sm leading-8 text-muted">Sign in to manage your account and keep track of your accommodation journey.</p>
         <div className="mt-8 flex flex-wrap gap-3 text-xs font-semibold text-muted">
@@ -46,9 +46,9 @@ async function SignInContent({
             <span className="text-xs font-bold text-ink">Password</span>
             <input name="password" type="password" autoComplete="current-password" required className="mt-2 h-12 w-full rounded-xl border border-line bg-cream/60 px-4 text-sm text-ink outline-none transition focus:border-moss" placeholder="Your password" />
           </label>
-          <button type="submit" className="mt-2 inline-flex h-12 w-full items-center justify-center rounded-full bg-forest px-5 text-sm font-bold text-white transition hover:bg-forest-deep">Sign in to Mission X ↗</button>
+          <button type="submit" className="mt-2 inline-flex h-12 w-full items-center justify-center rounded-full bg-forest px-5 text-sm font-bold text-white transition hover:bg-forest-deep">Sign in to JoyPlace ↗</button>
         </form>
-        <p className="mt-6 text-center text-sm text-muted">New to Mission X? <Link href="/auth/sign-up" className="font-bold text-moss hover:text-forest">Create an account</Link></p>
+        <p className="mt-6 text-center text-sm text-muted">New to JoyPlace? <Link href="/auth/sign-up" className="font-bold text-moss hover:text-forest">Create an account</Link></p>
       </div>
     </section>
   );

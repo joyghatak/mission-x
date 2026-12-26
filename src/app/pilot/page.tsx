@@ -6,7 +6,7 @@ import { pilotListings } from "@/data/pilot-listings";
 
 export const metadata: Metadata = {
   title: "Friends pilot catalogue",
-  description: "Illustrative sample accommodation catalogue for Mission X usability testing.",
+  description: "Illustrative sample accommodation catalogue for JoyPlace usability testing.",
 };
 
 const categories = ["all", "pg", "flat", "residential_mess"] as const;
@@ -34,10 +34,10 @@ async function PilotCatalogue({
 
   return (
     <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:px-10">
-      <Link href="/" className="text-xs font-bold text-moss hover:text-forest">← Back to Mission X</Link>
+      <Link href="/" className="text-xs font-bold text-moss hover:text-forest">← Back to JoyPlace</Link>
       <div className="mt-8 rounded-[28px] border border-[#ead9ad] bg-[#fff9e9] p-5 sm:p-7">
         <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#866a2c]">Friends-first pilot · sample catalogue</p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-[-0.055em] text-forest sm:text-4xl">Explore the Mission X prototype.</h1>
+        <h1 className="mt-3 text-3xl font-semibold tracking-[-0.055em] text-forest sm:text-4xl">Explore the JoyPlace prototype.</h1>
         <p className="mt-3 max-w-3xl text-sm leading-7 text-[#6d6149]">
           Every property, host, price, availability figure and facility on this page is fictional test content. These are not real homes, verified owners or live offers. Do not visit, contact or pay anyone based on this sample catalogue.
         </p>

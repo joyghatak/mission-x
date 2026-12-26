@@ -20,12 +20,12 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Mission X | Student Accommodation in Kolkata",
-    template: "%s | Mission X",
+    default: "JoyPlace | Student Accommodation in Kolkata",
+    template: "%s | JoyPlace",
   },
   description:
     "Discover student-focused PG accommodation, flats and residential mess stays in Kolkata. Compare real listing details and understand costs clearly.",
-  applicationName: "Mission X",
+  applicationName: "JoyPlace",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

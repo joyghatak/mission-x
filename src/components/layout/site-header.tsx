@@ -17,9 +17,9 @@ export function SiteHeader({ session }: { session: UserSessionSummary }) {
   return (
     <header className="sticky top-0 z-40 border-b border-line/80 bg-cream/95 backdrop-blur-xl">
       <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8">
-        <Link href="/" aria-label="Mission X home" className="group flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-forest text-sm font-black tracking-tight text-citrus shadow-sm transition-transform group-hover:-rotate-3">MX</span>
-          <span className="text-[19px] font-extrabold tracking-[-0.055em] text-forest">mission <span className="text-moss">x</span></span>
+        <Link href="/" aria-label="JoyPlace home" className="group flex items-center gap-3">
+          <span className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-forest text-sm font-black tracking-tight text-citrus shadow-sm transition-transform group-hover:-rotate-3">JP</span>
+          <span className="text-[19px] font-extrabold tracking-[-0.055em] text-forest">JoyPlace</span>
         </Link>
 
         <nav aria-label="Main navigation" className="hidden items-center gap-8 md:flex">

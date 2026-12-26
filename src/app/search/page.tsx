@@ -34,7 +34,7 @@ async function SearchResults({
     <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:px-10">
       <Link href="/" className="text-xs font-bold text-moss hover:text-forest">← Back to home</Link>
       <div className="mt-6 rounded-2xl border border-[#ead9ad] bg-[#fff9e9] px-5 py-4 sm:flex sm:items-center sm:justify-between sm:gap-5">
-        <p className="text-sm leading-6 text-[#6d6149]">Testing Mission X with friends? Explore our clearly labelled illustrative sample catalogue. Sample properties cannot be booked.</p>
+        <p className="text-sm leading-6 text-[#6d6149]">Testing JoyPlace with friends? Explore our clearly labelled illustrative sample catalogue. Sample properties cannot be booked.</p>
         <Link href="/pilot" className="mt-3 inline-flex shrink-0 text-sm font-bold text-forest hover:text-moss sm:mt-0">Open pilot catalogue ↗</Link>
       </div>
       <div className="mt-8 flex flex-col justify-between gap-5 border-b border-line pb-8 sm:flex-row sm:items-end">
