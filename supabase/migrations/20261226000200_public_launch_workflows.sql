@@ -455,4 +455,10 @@ create policy inquiries_owner_status_update
     )
   );
 
+
+-- Property records are created and moved through review only by the guarded
+-- SECURITY DEFINER workflows. Direct table writes could otherwise alter
+-- publication_status even when the UI does not expose that field.
+revoke insert, update on public.properties from authenticated;
+
 commit;
