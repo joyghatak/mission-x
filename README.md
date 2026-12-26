@@ -1,8 +1,8 @@
-# Mission X
+# JoyPlace
 
 **A student-first accommodation discovery marketplace, piloting in Kolkata.**
 
-Mission X helps students discover PG accommodation, student flats and residential mess options. The product is designed around transparent rental terms, controlled contact sharing, student verification and human review of property submissions.
+JoyPlace helps students discover PG accommodation, student flats and residential mess options. The product is designed around transparent rental terms, controlled contact sharing, student verification and human review of property submissions.
 
 > **Release status:** Controlled preview / pre-launch. The UI and initial workflows are being implemented. The latest database migration still needs to be reviewed and applied to the intended Supabase environment, and real-user end-to-end tests are outstanding. The public site must not be described as a live, fully operational marketplace until these gates pass.
 
@@ -58,7 +58,7 @@ The branch contains these relevant migrations:
 
 The Group A base marketplace migrations are already part of the earlier development history. Do not rerun old non-idempotent migrations on an environment where they have already been applied. Review the forward migration files and apply each unapplied migration in timestamp order. No claim is made that the newest migration is already applied to the connected hosted database.
 
-The launch migration seeds a small supported-institution directory for the Kolkata pilot. Expand that directory through a reviewed process as Mission X supports more campuses.
+The launch migration seeds a small supported-institution directory for the Kolkata pilot. Expand that directory through a reviewed process as JoyPlace supports more campuses.
 
 ## Security principles
 - Anonymous discovery uses restricted public-safe views; exact private addresses and owner contact fields are not part of public listing queries.
@@ -115,4 +115,4 @@ The CI workflow runs these checks on feature-branch commits. Passing CI is not a
 
 ## Current launch limitation
 
-The branch is a functional implementation candidate, not a verified public service. Vercel currently protects the preview with SSO, the project is not marked live, and the hosted Supabase migrations/provider configuration have not been confirmed for the new workflows. Mission X does not currently process rent, deposit or booking payments and does not guarantee availability. A property enquiry is not a booking.
+The branch is a functional implementation candidate, not a verified public service. Vercel currently protects the preview with SSO, the project is not marked live, and the hosted Supabase migrations/provider configuration have not been confirmed for the new workflows. JoyPlace does not currently process rent, deposit or booking payments and does not guarantee availability. A property enquiry is not a booking.
