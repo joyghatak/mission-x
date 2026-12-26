@@ -1,34 +1,47 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Instrument_Sans, Plus_Jakarta_Sans } from "next/font/google";
+import type { ReactNode } from "react";
+import { Suspense } from "react";
+import { SiteFooter } from "@/components/layout/site-footer";
+import AuthNav from "@/components/auth-nav";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
+  variable: "--font-instrument",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "Mission X | Student Accommodation Discovery",
+    default: "Mission X - Student Accommodation in Kolkata",
     template: "%s | Mission X",
   },
   description:
-    "Discover PGs, flats and shared accommodation around your campus. Compare accommodation details and understand costs with Mission X.",
-  applicationName: "Mission X",
+    "Discover PG accommodation, student flats, and residential mess stays near UEM Kolkata, New Town, and Salt Lake.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${plusJakarta.variable} ${instrumentSans.variable}`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="flex min-h-dvh flex-col bg-canvas text-ink antialiased">
+        <Suspense fallback={<div className="h-16" aria-hidden="true" />}>
+          <AuthNav />
+        </Suspense>
+
+        <main className="flex-1">{children}</main>
+
+        <SiteFooter />
+      </body>
     </html>
   );
 }
