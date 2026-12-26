@@ -1,40 +1,59 @@
 # Mission X
 
-**A student-focused accommodation discovery marketplace.**
+**A student-first accommodation discovery marketplace, piloting in Kolkata.**
 
-Mission X helps students discover PGs, flats and shared accommodation around colleges and universities. The initial launch focus is UEM Kolkata, New Town and Salt Lake, with a product foundation designed to expand to other student hubs.
+Mission X helps students explore PG accommodation, student flats and residential mess options. The friends-first pilot is intended to validate navigation, search, property-detail comprehension, student sign-up and general usability before real property-owner onboarding begins.
 
-> Mission X is under active development. The current website is an initial frontend experience; live search, authentication and owner workflows are not yet connected to the application.
-
-## Product goals
-
-- Help students discover accommodation by campus area, property type and budget.
-- Make rent, deposits and recurring or one-time charges easier to understand.
-- Give property owners a structured way to publish accommodation listings.
-- Build trust through controlled publishing, moderation and (in a later release) verified-stay reviews.
+> The project is in a controlled prototype/pilot stage. Only listings actually published through the production database workflow may appear in live search. The separate friends pilot catalogue is synthetic and cannot be booked.
 
 ## Current implementation
 
-### Implemented
+### Implemented in the application
 
-- Next.js App Router application with TypeScript and Tailwind CSS.
-- Initial Mission X landing page with campus-area selection and search-form UI.
-- Supabase SSR browser/server client helpers and request-session refresh proxy.
-- Supabase PostgreSQL Group A schema for the core marketplace.
-- Row Level Security (RLS), database guard functions/triggers and public-safe listing views.
-- Private draft and public approved-photo storage buckets.
-- Database design, RLS matrix, core workflow and migration runbook documentation.
+- Responsive Mission X homepage and navigation.
+- Public accommodation search backed by the Supabase public-safe views.
+- Property-detail pages backed by published database records and approved property photographs.
+- Supabase Auth student sign-up, sign-in, email confirmation and sign-out.
+- Protected student account page with profile read/update through the signed-in user's Supabase session.
+- A separate /pilot catalogue with nine fictional sample accommodation concepts and filtering.
+- Separate sample detail pages with explicit non-bookable labels and no inquiry/payment controls.
+- Authenticated pilot feedback form and a forward database migration for feedback storage.
+- GitHub quality-check workflow for lint, TypeScript and production build.
 
-### Not yet implemented in the Next.js application
+### Not yet implemented or not yet ready for public claims
 
-- Supabase SSR browser/server client helpers and session-refresh proxy.
-- Student sign-up, sign-in and profile flows.
-- Live property search, filters and property-detail pages.
-- Owner dashboard and listing create/edit/photo-management screens.
-- Inquiry screens and admin moderation interface.
-- Release 2 student verification, verified stays, anonymous reviews and owner responses.
+- Real owner account onboarding, owner dashboard and owner listing create/edit workflows.
+- Owner photo upload and moderation screens.
+- Student-to-owner inquiry UI.
+- Admin moderation interface.
+- The 54 Gemini-generated pilot images described in docs/GEMINI_PILOT_IMAGE_BRIEF.md; image-generation and asset integration are pending.
+- Production deployment and a full end-to-end test with the live Supabase project.
 
-The homepage search controls are currently a frontend prototype. They do not query the database. Do not treat the demo property or AI-generated demonstration photos as a real or verified accommodation listing.
+Do not create fictional Supabase owner accounts or copy the sample listings into public marketplace tables. Real owners must register through an approved onboarding process and submit genuine property information.
+
+## The two listing environments
+
+### Live marketplace — /search
+
+The public search and property detail pages read the public-safe Supabase views and approved property-photo records. Exact street addresses and private owner contact data are not queried for public discovery. A property appears as a live listing only after it passes the existing publishing and visibility rules.
+
+### Friends-first sample catalogue — /pilot
+
+This isolated route contains nine synthetic examples across New Town, Salt Lake, Rajarhat, Kestopur, Baguiati and Bidhannagar. Property names, hosts, rent amounts, amenities and availability values are invented solely to test the user interface. Locality labels are area inspiration only; they do not identify a real address or actual vacancy.
+
+Each sample page is labelled as illustrative and not bookable. The sample records are not stored in public.properties, and sample image assets must remain under public/pilot/listings/. Do not upload AI-generated sample artwork to the real property-photos Supabase bucket.
+
+### Pilot feedback — /pilot/feedback
+
+Signed-in testers can rate the experience and submit structured feedback. The table is protected by Row Level Security; users can insert their own feedback and read only their own records, while authorised administrators can review pilot responses. The migration must be applied to the connected Supabase database before this form can persist feedback.
+
+## Gemini image pack
+
+The planned pilot pack is 54 separate images: nine fictional accommodation concepts multiplied by six views per concept. The full master prompt, per-image prompt template, visual directions, lighting times, filenames and quality-control requirements are in:
+
+- docs/GEMINI_PILOT_IMAGE_BRIEF.md
+
+The image pack has not yet been generated or committed. When generated, arrange it under public/pilot/listings/ using the names from the brief. These images are explicitly synthetic illustrations, not real property evidence.
 
 ## Technology
 
@@ -43,44 +62,16 @@ The homepage search controls are currently a frontend prototype. They do not que
 | Web application | Next.js App Router, React, TypeScript |
 | Styling | Tailwind CSS |
 | Database | Supabase PostgreSQL |
-| Authentication (planned app integration) | Supabase Auth |
+| Authentication | Supabase Auth with SSR helpers |
 | File storage | Supabase Storage |
-| Database access control | PostgreSQL RLS and narrowly scoped database functions |
-
-The Supabase database migrations and policies are in this repository. SSR client helpers and a session-refresh proxy are present; full student and owner workflows and live database-backed discovery are still being implemented.
-
-## Repository structure
-
-```text
-mission-x/
-├── docs/
-│   ├── phase-1-core-workflows.md
-│   ├── phase-1-group-b-design.md
-│   ├── phase-1-logical-erd.md
-│   ├── phase-1-migration-runbook.md
-│   ├── phase-1-rls-matrix.md
-│   └── database-testing-and-examples.md
-├── src/
-│   └── app/
-│       ├── globals.css
-│       ├── layout.tsx
-│       └── page.tsx
-├── supabase/
-│   ├── examples/
-│   ├── migrations/
-│   ├── tests/
-│   └── seed.sql
-├── eslint.config.mjs
-├── next.config.ts
-├── package.json
-└── tsconfig.json
-```
+| Access control | PostgreSQL Row Level Security and narrowly scoped database functions |
+| Source control | GitHub feature branches and pull requests |
 
 ## Getting started
 
 ### Prerequisites
 
-- Node.js compatible with the Next.js version declared in `package.json`.
+- Node.js compatible with the version declared by the Next.js project.
 - npm.
 
 ### Install dependencies
@@ -91,82 +82,87 @@ cd mission-x
 npm ci
 ```
 
+### Configure environment
+
+Copy .env.example to .env.local and set the Supabase project URL and publishable key for the intended environment. Never add a Supabase service-role key to browser code or commit secrets.
+
 ### Start the development server
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open http://localhost:3000.
+
+Useful routes:
+
+- / — public homepage
+- /search — live database-backed listings
+- /auth/sign-up — student registration
+- /auth/sign-in — student sign-in
+- /account — protected student account
+- /pilot — fictional sample catalogue for friends
+- /pilot/feedback — authenticated pilot feedback
 
 ## Quality checks
 
-Run these before committing application changes:
+Run these after pulling the latest feature branch and before committing changes:
 
 ```bash
 npm run lint
 npx tsc --noEmit
 npm run build
-npm run db:test
 ```
 
-The repository's ESLint configuration excludes the generated local Next.js/editor runtime directory under `.github/modernize/.runtime/`; generated tooling is not part of the application source.
+Database tests require a running and configured Supabase local environment:
 
-## Database and security
+```bash
+npm run db:start
+npm run db:reset:local
+npm run db:test
+npm run db:stop
+```
 
-The core marketplace migration creates the Release 1 Group A schema, public-safe views, RLS policies, functions/triggers and the property-photo buckets. Two forward migrations apply security corrections.
+The pilot feedback migration is located at supabase/migrations/20261226000100_pilot_feedback.sql. Review it and apply it to the intended Supabase environment before asking friends to submit feedback. Do not assume the migration has been applied just because the Next.js build succeeds.
 
-Important principles:
+## Database and privacy principles
 
-- Keep the `private` schema out of Supabase Data API exposed schemas.
-- Use the public-safe views for public listing discovery rather than exposing private property details.
+- Use public-safe views for anonymous listing discovery.
 - Keep exact addresses, exact coordinates and owner contact details in the restricted private data model.
-- Keep draft property photos in the private `draft-property-photos` bucket.
-- Only approved photos should be copied to the public `property-photos` bucket through a trusted server/admin workflow.
-- Never expose a Supabase service-role key in browser code or commit secrets.
-- Apply future database changes as new forward migrations; do not edit an already-applied migration.
+- Keep draft property photos in the private draft-property-photos bucket.
+- Only approved genuine listing photographs should be copied to the public property-photos bucket through a trusted approval workflow.
+- Do not expose Supabase service-role credentials in browser code.
+- Use new forward migrations for database changes; do not rewrite migrations that have already been applied.
+- Do not treat synthetic pilot content or AI-generated imagery as verified property information.
 
-See [the migration runbook](docs/phase-1-migration-runbook.md), [the RLS matrix](docs/phase-1-rls-matrix.md), and the [database testing guide](docs/database-testing-and-examples.md) before changing database access rules.
+## Development stages
 
-## Product releases
+### Stage 1 — Friends-first student pilot
 
-### Release 1 — Core marketplace
+- Validate homepage, navigation, search and property-detail experience.
+- Generate and add the synthetic 54-image pack to the isolated pilot catalogue.
+- Test sign-up, sign-in, account and feedback with a small group of friends.
+- Collect usability feedback and fix the highest-impact problems.
 
-- Student discovery and transparent cost presentation.
-- Student and owner account flows.
-- Owner listing creation and photo upload.
-- Student-to-owner inquiries.
-- Basic administrative listing approval.
-- Responsive testing and deployment.
+### Stage 2 — Genuine owner onboarding
 
-### Release 2 — Trust and discovery
+- Design and test owner identity/permission checks.
+- Invite actual PG, flat and mess owners.
+- Add genuine property creation, listing units, real prices, availability and photo submission.
+- Review owner submissions and approve photographs before publication.
 
-- Student identity verification.
-- Verified-stay workflows.
-- Anonymous public reviews and owner responses.
-- Reporting, moderation and enhanced discovery.
+### Stage 3 — Marketplace workflows
 
-Payment processing, rent collection, a booking engine and live chat are outside the current Release 1 scope.
+- Implement eligible student-to-owner inquiries through the existing guarded database RPC.
+- Complete admin moderation, owner response and operational tooling.
+- Add production monitoring, backups, privacy/legal review and release checks.
 
-## Demo data notice
+Booking payments, rent collection and live chat are not part of this initial friends-first pilot.
 
-The development project contains a fictional demonstration property and AI-generated illustrative images. They are for interface and workflow testing only. They must not be represented as an actual inspected, available or verified property.
+## GitHub workflow
 
-## Project documentation
-
-- [Logical ERD](docs/phase-1-logical-erd.md)
-- [RLS policy matrix](docs/phase-1-rls-matrix.md)
-- [Core workflows](docs/phase-1-core-workflows.md)
-- [Release 2 design](docs/phase-1-group-b-design.md)
-- [Migration runbook and validation status](docs/phase-1-migration-runbook.md)
-- [Database testing and SQL examples](docs/database-testing-and-examples.md)
-
-## Maintainer
-
-**Joy Ghatak** — project developer.
-
-- GitHub: [@joyghatak](https://github.com/joyghatak)
+Work is happening on feature branches. The current redesign/pilot work is on feat/mission-x-visual-redesign and is submitted as a draft pull request against feat/database-test-lab. Do not merge it into main or deploy it until local checks, pilot feedback, database migration review and release approval are complete.
 
 ---
 
-Mission X is being built iteratively. Features described as planned are not available until implemented and tested.
+Mission X is being developed iteratively. Features described as pending are not available until implemented and tested.
