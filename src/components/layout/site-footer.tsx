@@ -31,6 +31,8 @@ export function SiteFooter() {
             <Link href="/#how-it-works" className="transition hover:text-moss">How it works</Link>
             <Link href="/#privacy" className="transition hover:text-moss">Privacy and trust</Link>
             <Link href="/search" className="transition hover:text-moss">Find a stay</Link>
+            <Link href="/pilot" className="transition hover:text-moss">Friends pilot catalogue</Link>
+            <Link href="/pilot/feedback" className="transition hover:text-moss">Share pilot feedback</Link>
           </div>
         </div>
       </div>

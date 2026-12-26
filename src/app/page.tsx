@@ -51,9 +51,14 @@ async function FeaturedStays() {
         <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted">
           Published accommodation is shown here once its listing details and approved photographs are available.
         </p>
-        <Link href="/search" className="mt-5 inline-flex items-center text-sm font-bold text-moss hover:text-forest">
-          Browse accommodation <span className="ml-2" aria-hidden="true">↗</span>
-        </Link>
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-5">
+          <Link href="/search" className="inline-flex items-center text-sm font-bold text-moss hover:text-forest">
+            Browse live listings <span className="ml-2" aria-hidden="true">↗</span>
+          </Link>
+          <Link href="/pilot" className="inline-flex items-center text-sm font-bold text-forest hover:text-moss">
+            Try the friends pilot catalogue <span className="ml-2" aria-hidden="true">↗</span>
+          </Link>
+        </div>
       </div>
     );
   }
