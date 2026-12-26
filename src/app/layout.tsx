@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import type { ReactNode } from "react";
-import { SiteHeader } from "@/components/layout/site-header";
+import { Suspense } from "react";
+import AuthNav from "@/components/auth-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
 import "./globals.css";
 
@@ -31,7 +32,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="flex min-h-screen flex-col bg-cream text-ink">
-        <SiteHeader />
+        <Suspense fallback={<div className="h-[76px] border-b border-line/80" aria-hidden="true" />}>
+          <AuthNav />
+        </Suspense>
         <main className="flex-1">{children}</main>
         <SiteFooter />
       </body>

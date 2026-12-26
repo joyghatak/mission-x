@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { signOutAction } from "@/app/auth/actions";
+import type { UserSessionSummary } from "@/types/marketplace";
 
 const navItems = [
   { href: "/search", label: "Find a stay" },
@@ -6,7 +8,9 @@ const navItems = [
   { href: "/#how-it-works", label: "How it works" },
 ];
 
-export function SiteHeader() {
+export function SiteHeader({ session }: { session: UserSessionSummary }) {
+  const isAuthenticated = session.isAuthenticated;
+
   return (
     <header className="sticky top-0 z-40 border-b border-line/80 bg-cream/95 backdrop-blur-xl">
       <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8">
@@ -21,23 +25,34 @@ export function SiteHeader() {
 
         <nav aria-label="Main navigation" className="hidden items-center gap-8 md:flex">
           {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-[13px] font-semibold text-muted transition-colors hover:text-forest"
-            >
+            <Link key={item.href} href={item.href} className="text-[13px] font-semibold text-muted transition-colors hover:text-forest">
               {item.label}
             </Link>
           ))}
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
-          <Link
-            href="/search"
-            className="inline-flex h-11 items-center justify-center rounded-full bg-forest px-5 text-[13px] font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-forest-deep"
-          >
-            Explore stays <span className="ml-2 text-citrus" aria-hidden="true">↗</span>
-          </Link>
+          {isAuthenticated ? (
+            <>
+              <Link href="/account" className="max-w-36 truncate text-[13px] font-semibold text-forest hover:text-moss">
+                {session.fullName || "My account"}
+              </Link>
+              <form action={signOutAction}>
+                <button type="submit" className="inline-flex h-11 items-center justify-center rounded-full border border-line bg-paper px-5 text-[13px] font-bold text-forest transition hover:border-moss/50 hover:bg-white">
+                  Sign out
+                </button>
+              </form>
+            </>
+          ) : (
+            <>
+              <Link href="/auth/sign-in" className="px-3 py-2 text-[13px] font-bold text-forest transition hover:text-moss">
+                Sign in
+              </Link>
+              <Link href="/auth/sign-up" className="inline-flex h-11 items-center justify-center rounded-full bg-forest px-5 text-[13px] font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-forest-deep">
+                Create account <span className="ml-2 text-citrus" aria-hidden="true">↗</span>
+              </Link>
+            </>
+          )}
         </div>
 
         <details className="relative md:hidden">
@@ -49,17 +64,24 @@ export function SiteHeader() {
           </summary>
           <nav aria-label="Mobile navigation" className="absolute right-0 top-14 flex w-64 flex-col gap-1 rounded-2xl border border-line bg-paper p-3 shadow-xl">
             {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="rounded-xl px-4 py-3 text-sm font-semibold text-ink hover:bg-cream"
-              >
+              <Link key={item.href} href={item.href} className="rounded-xl px-4 py-3 text-sm font-semibold text-ink hover:bg-cream">
                 {item.label}
               </Link>
             ))}
-            <Link href="/search" className="mt-1 rounded-xl bg-forest px-4 py-3 text-sm font-bold text-white">
-              Explore stays ↗
-            </Link>
+            <div className="my-1 border-t border-line" />
+            {isAuthenticated ? (
+              <>
+                <Link href="/account" className="rounded-xl px-4 py-3 text-sm font-semibold text-ink hover:bg-cream">My account</Link>
+                <form action={signOutAction}>
+                  <button type="submit" className="w-full rounded-xl px-4 py-3 text-left text-sm font-semibold text-ink hover:bg-cream">Sign out</button>
+                </form>
+              </>
+            ) : (
+              <>
+                <Link href="/auth/sign-in" className="rounded-xl px-4 py-3 text-sm font-semibold text-ink hover:bg-cream">Sign in</Link>
+                <Link href="/auth/sign-up" className="rounded-xl bg-forest px-4 py-3 text-sm font-bold text-white">Create account ↗</Link>
+              </>
+            )}
           </nav>
         </details>
       </div>
