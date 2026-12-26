@@ -26,7 +26,7 @@ Mission X helps students explore PG accommodation, student flats and residential
 - Owner photo upload and moderation screens.
 - Student-to-owner inquiry UI.
 - Admin moderation interface.
-- The 54 Gemini-generated pilot images described in docs/GEMINI_PILOT_IMAGE_BRIEF.md; image-generation and asset integration are pending.
+- The complete 54-image Gemini pilot pack. Five reviewed Greenline images are committed; 49 image slots remain pending, and 31 unclassified candidates remain quarantined.
 - Production deployment and a full end-to-end test with the live Supabase project.
 
 Do not create fictional Supabase owner accounts or copy the sample listings into public marketplace tables. Real owners must register through an approved onboarding process and submit genuine property information.
