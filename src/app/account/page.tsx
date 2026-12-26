@@ -74,6 +74,11 @@ async function AccountContent({
             <div className="flex items-center justify-between gap-3"><span className="text-muted">Student verification</span><span className="font-semibold capitalize text-ink">{(profile?.verification_status || "unverified").replaceAll("_", " ")}</span></div>
             <div className="flex items-center justify-between gap-3"><span className="text-muted">Account status</span><span className="font-semibold capitalize text-ink">{(profile?.account_status || "unknown").replaceAll("_", " ")}</span></div>
           </div>
+          <div className="mt-6 grid gap-2 border-t border-line pt-5">
+            <Link href="/account/phone" className="rounded-xl bg-[#edf2e7] px-4 py-3 text-sm font-bold text-forest hover:bg-[#e3ebdc]">Verify phone number ↗</Link>
+            <Link href="/account/verification" className="rounded-xl border border-line bg-white px-4 py-3 text-sm font-bold text-forest hover:border-moss/50">Verify student status ↗</Link>
+            <Link href="/inquiries" className="rounded-xl border border-line bg-white px-4 py-3 text-sm font-bold text-forest hover:border-moss/50">My enquiries ↗</Link>
+          </div>
         </aside>
 
         <div className="rounded-[24px] border border-line bg-paper p-6 sm:p-8">

@@ -4,6 +4,22 @@
 
 begin;
 
+-- Initial supported campus choices for the Kolkata pilot. Extend this directory
+-- through a reviewed admin process as Mission X expands to other cities.
+insert into public.institutions (name, slug, city, state)
+values
+  ('University of Engineering and Management, Kolkata', 'uem-kolkata', 'Kolkata', 'West Bengal'),
+  ('Maulana Abul Kalam Azad University of Technology — Salt Lake City Campus', 'makaut-salt-lake', 'Kolkata', 'West Bengal'),
+  ('Techno India University, Kolkata', 'techno-india-university-kolkata', 'Kolkata', 'West Bengal'),
+  ('Amity University, Kolkata', 'amity-university-kolkata', 'Kolkata', 'West Bengal'),
+  ('JIS University, Kolkata', 'jis-university-kolkata', 'Kolkata', 'West Bengal'),
+  ('Techno International New Town', 'techno-international-new-town', 'Kolkata', 'West Bengal')
+on conflict (slug) do update set
+  name = excluded.name,
+  city = excluded.city,
+  state = excluded.state,
+  is_active = true;
+
 create table public.student_verification_requests (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references public.profiles(id) on delete cascade,

@@ -4,6 +4,7 @@ import type { UserSessionSummary } from "@/types/session";
 
 const navItems = [
   { href: "/search", label: "Find a stay" },
+  { href: "/owner", label: "List your property" },
   { href: "/#accommodation-types", label: "Accommodation" },
   { href: "/#how-it-works", label: "How it works" },
 ];

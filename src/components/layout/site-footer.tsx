@@ -29,7 +29,8 @@ export function SiteFooter() {
           <h2 className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted">Mission X</h2>
           <div className="mt-5 flex flex-col gap-3 text-sm font-medium text-ink">
             <Link href="/#how-it-works" className="transition hover:text-moss">How it works</Link>
-            <Link href="/#privacy" className="transition hover:text-moss">Privacy and trust</Link>
+            <Link href="/privacy" className="transition hover:text-moss">Privacy notice</Link>
+            <Link href="/terms" className="transition hover:text-moss">Terms of use</Link>
             <Link href="/search" className="transition hover:text-moss">Find a stay</Link>
             <Link href="/pilot" className="transition hover:text-moss">Friends pilot catalogue</Link>
             <Link href="/pilot/feedback" className="transition hover:text-moss">Share pilot feedback</Link>
