@@ -37,7 +37,7 @@ async function AccountContent({
 
   const params = await searchParams;
   const roles = (rolesResult.data ?? []).map((row) => String(row.role));
-  const roleLabel = roles.includes("admin") ? "Administrator" : roles.includes("owner") ? "Property owner" : "Student";
+  const roleLabel = rolesResult.error ? "Access details unavailable" : roles.includes("admin") ? "Administrator" : roles.includes("owner") ? "Property owner" : roles.includes("student") ? "Student" : "No role assigned";
   const profile = profileResult.data;
   const displayName =
     profile?.display_name?.trim() ||

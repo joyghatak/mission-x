@@ -21,7 +21,7 @@ export async function signInAction(formData: FormData) {
   const password = typeof passwordValue === "string" ? passwordValue : "";
   const next = safeNext(readText(formData, "next"));
 
-  if (!email || !/^\\S+@\\S+\\.\\S+$/.test(email) || !password) {
+  if (!email || !/^\S+@\S+\.\S+$/.test(email) || !password) {
     redirect("/auth/sign-in?error=invalid-form");
   }
 
@@ -42,7 +42,7 @@ export async function signUpAction(formData: FormData) {
   if (
     displayName.length < 2 ||
     displayName.length > 80 ||
-    !/^\\S+@\\S+\\.\\S+$/.test(email) ||
+    !/^\S+@\S+\.\S+$/.test(email) ||
     password.length < 8
   ) {
     redirect("/auth/sign-up?error=invalid-form");
