@@ -1,4 +1,4 @@
-# Mission X — Public launch runbook
+# JoyPlace — Public launch runbook
 
 This runbook covers the student and owner workflows committed to the feature branch. It does not claim that the remote database or SMS provider has been configured.
 
