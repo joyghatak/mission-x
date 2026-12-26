@@ -36,7 +36,7 @@ async function VerifyPhoneContent({
       <div className="mt-6 rounded-[24px] border border-line bg-paper p-6 sm:p-8">
         <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-moss">Account security</p>
         <h1 className="mt-3 text-3xl font-semibold tracking-[-0.055em] text-forest">Verify your phone</h1>
-        <p className="mt-3 text-sm leading-7 text-muted">A verified phone number helps protect owner enquiries and listing submissions. Use an international format beginning with + and your country code.</p>
+        <p className="mt-3 text-sm leading-7 text-muted">A verified phone number helps protect owner enquiries and listing submissions. We send the one-time verification code to this number by SMS, not WhatsApp. Use an international format beginning with + and your country code.</p>
         {message ? <p role="alert" className="mt-5 rounded-xl border border-[#ead5ce] bg-[#fff8f5] p-4 text-sm text-[#8b3e32]">{message}</p> : null}
         {params.sent ? <p role="status" className="mt-5 rounded-xl border border-[#d7e3cf] bg-[#edf3e7] p-4 text-sm text-forest">A code has been requested. Enter it below after receiving the SMS.</p> : null}
         {params.verified || profile.data?.phone_verified_at ? <p role="status" className="mt-5 rounded-xl border border-[#d7e3cf] bg-[#edf3e7] p-4 text-sm text-forest">Your phone number is verified.</p> : null}

@@ -25,7 +25,7 @@ async function SignInContent({
       <div className="max-w-xl">
         <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-moss">Your JoyPlace account</p>
         <h1 className="mt-4 text-4xl font-semibold tracking-[-0.06em] text-forest sm:text-5xl">Welcome back.</h1>
-        <p className="mt-5 max-w-lg text-sm leading-8 text-muted">Sign in to manage your account and keep track of your accommodation journey.</p>
+        <p className="mt-5 max-w-lg text-sm leading-8 text-muted">Sign in with your email and password. Any required phone verification is handled separately through SMS; you do not need a WhatsApp account.</p>
         <div className="mt-8 flex flex-wrap gap-3 text-xs font-semibold text-muted">
           <span className="rounded-full border border-line bg-paper px-4 py-2">Student-first discovery</span>
           <span className="rounded-full border border-line bg-paper px-4 py-2">Clear listing details</span>
