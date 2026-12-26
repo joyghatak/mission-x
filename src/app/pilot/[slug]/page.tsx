@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -22,6 +23,8 @@ export default async function PilotListingPage({
   const listing = getPilotListing(slug);
   if (!listing) notFound();
 
+  const availablePhotoCount = listing.photos.filter((photo) => photo.isAvailable).length;
+
   return (
     <article className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14 lg:px-10">
       <Link href="/pilot" className="text-xs font-bold text-moss hover:text-forest">← Back to sample catalogue</Link>
@@ -30,28 +33,42 @@ export default async function PilotListingPage({
         <h1 className="mt-3 text-3xl font-semibold tracking-[-0.055em] text-forest sm:text-4xl">{listing.title}</h1>
         <p className="mt-2 text-sm font-medium text-muted">{listing.locality}, {listing.city} · {listing.category.replace("_", " ")}</p>
         <p className="mt-4 max-w-3xl text-sm leading-7 text-[#6d6149]">
-          This is a fictional sample used to test the Mission X interface. It does not identify a real property, owner or current vacancy. The image prompts describe an imagined accommodation concept, not photographs of this neighbourhood or a specific building.
+          This is a fictional sample used to test the Mission X interface. It does not identify a real property, owner or current vacancy. The images shown are AI-generated illustrations, not photographs of this neighbourhood or a specific building.
         </p>
       </div>
       <section className="mt-9">
         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-moss">Six planned image angles</p>
-            <h2 className="mt-2 text-xl font-bold tracking-tight text-forest">Visual pack for this sample concept</h2>
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-moss">Illustrative image gallery</p>
+            <h2 className="mt-2 text-xl font-bold tracking-tight text-forest">Six planned image angles</h2>
           </div>
-          <span className="text-xs font-semibold text-muted">Gemini image pack: pending generation</span>
+          <span className="text-xs font-semibold text-muted">{availablePhotoCount} of 6 images currently available</span>
         </div>
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {listing.photos.map((photo, index) => (
             <div key={photo.fileName} className="overflow-hidden rounded-[20px] border border-line bg-paper">
-              <div className={`flex aspect-[4/3] flex-col justify-between bg-gradient-to-br p-5 ${index % 3 === 0 ? "from-[#dce9d7] to-[#bfcfbd]" : index % 3 === 1 ? "from-[#eee5d6] to-[#d4c5ae]" : "from-[#dce7e8] to-[#b9ced0]"}`}>
-                <span className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-forest/65">Image {String(index + 1).padStart(2, "0")}</span>
-                <div>
-                  <p className="text-lg font-bold text-forest">{photo.title}</p>
-                  <p className="mt-1 text-xs text-forest/70">{photo.timeOfDay}</p>
+              {photo.isAvailable ? (
+                <div className="relative aspect-[4/3] bg-sand">
+                  <Image
+                    src={photo.fileName}
+                    alt={`AI-generated illustrative ${photo.title.toLowerCase()} for ${listing.title}`}
+                    fill
+                    unoptimized
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover"
+                  />
+                  <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[9px] font-bold uppercase tracking-wide text-forest">AI illustration</span>
                 </div>
-                <p className="text-[10px] font-semibold text-forest/60">Concept artwork pending</p>
-              </div>
+              ) : (
+                <div className={`flex aspect-[4/3] flex-col justify-between bg-gradient-to-br p-5 ${index % 3 === 0 ? "from-[#dce9d7] to-[#bfcfbd]" : index % 3 === 1 ? "from-[#eee5d6] to-[#d4c5ae]" : "from-[#dce7e8] to-[#b9ced0]"}`}>
+                  <span className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-forest/65">Image {String(index + 1).padStart(2, "0")}</span>
+                  <div>
+                    <p className="text-lg font-bold text-forest">{photo.title}</p>
+                    <p className="mt-1 text-xs text-forest/70">{photo.timeOfDay}</p>
+                  </div>
+                  <p className="text-[10px] font-semibold text-forest/60">Image pending generation</p>
+                </div>
+              )}
               <div className="p-4">
                 <p className="text-sm font-bold text-ink">{photo.title}</p>
                 <p className="mt-1 text-xs leading-6 text-muted">{photo.scene}</p>
@@ -60,6 +77,11 @@ export default async function PilotListingPage({
             </div>
           ))}
         </div>
+        {availablePhotoCount < 6 ? (
+          <p className="mt-4 rounded-xl border border-[#ead9ad] bg-[#fff9e9] p-4 text-xs leading-6 text-[#6d6149]">
+            This image set is incomplete. Missing views remain visibly marked as pending; unclassified images are not assigned to this concept.
+          </p>
+        ) : null}
       </section>
       <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_340px]">
         <section>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { PilotListing } from "@/data/pilot-listings";
 
@@ -16,21 +17,36 @@ const palettes = {
 const money = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
 
 export function PilotListingCard({ listing }: { listing: PilotListing }) {
+  const cover = listing.photos.find((photo) => photo.title === "Main bedroom view" && photo.isAvailable);
+
   return (
     <article className="overflow-hidden rounded-[24px] border border-line bg-paper shadow-[0_8px_30px_rgba(23,59,50,0.045)] transition hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(23,59,50,0.09)]">
       <Link href={`/pilot/${listing.slug}`} className="group block">
         <div className={`relative flex aspect-[4/3] flex-col justify-between overflow-hidden bg-gradient-to-br p-5 ${palettes[listing.category]}`}>
-          <div className="absolute -right-8 -top-12 h-48 w-48 rounded-full border-[28px] border-white/25" />
-          <div className="relative flex items-start justify-between gap-3">
-            <span className="rounded-full border border-white/70 bg-white/80 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-forest">Sample listing</span>
+          {cover ? (
+            <Image
+              src={cover.fileName}
+              alt={`AI-generated illustrative interior for ${listing.title}`}
+              fill
+              unoptimized
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="object-cover transition duration-700 group-hover:scale-[1.04]"
+            />
+          ) : null}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#102c25]/75 via-[#102c25]/15 to-[#102c25]/10" />
+          <div className="absolute -right-8 -top-12 h-48 w-48 rounded-full border-[28px] border-white/20" />
+          <div className="relative z-10 flex items-start justify-between gap-3">
+            <span className="rounded-full border border-white/70 bg-white/85 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-forest">Sample listing</span>
             <span className="rounded-full bg-forest/90 px-3 py-1.5 text-[10px] font-bold text-white">Not bookable</span>
           </div>
-          <div className="relative max-w-xs">
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-forest/65">Illustrative accommodation concept</p>
-            <p className="mt-2 text-2xl font-semibold leading-tight tracking-[-0.05em] text-forest">{listing.title}</p>
-            <p className="mt-2 text-xs font-medium text-forest/70">{listing.locality}, {listing.city}</p>
+          <div className="relative z-10 max-w-xs text-white">
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-white/80">Illustrative accommodation concept</p>
+            <p className="mt-2 text-2xl font-semibold leading-tight tracking-[-0.05em]">{listing.title}</p>
+            <p className="mt-2 text-xs font-medium text-white/85">{listing.locality}, {listing.city}</p>
           </div>
-          <span className="absolute bottom-5 right-5 rounded-full border border-white/70 bg-white/75 px-3 py-1.5 text-[10px] font-semibold text-forest">Image set pending</span>
+          <span className="absolute bottom-5 right-5 z-10 rounded-full border border-white/70 bg-white/85 px-3 py-1.5 text-[10px] font-semibold text-forest">
+            {cover ? "AI sample image" : "Image set pending"}
+          </span>
         </div>
       </Link>
       <div className="p-5 sm:p-6">

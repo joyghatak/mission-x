@@ -5,6 +5,7 @@ export interface PilotPhotoPlan {
   title: string;
   timeOfDay: string;
   scene: string;
+  isAvailable: boolean;
 }
 
 export interface PilotListing {
@@ -28,24 +29,81 @@ export interface PilotListing {
 }
 
 const photoAngles = [
-  { suffix: "01-bedroom-wide.webp", title: "Main bedroom view", timeOfDay: "Soft morning light, around 8:00 AM", scene: "A wide view of the main sleeping room, showing the full bed arrangement, windows, storage and walking space." },
-  { suffix: "02-bedroom-reverse.webp", title: "Bedroom reverse angle", timeOfDay: "Late morning, around 10:30 AM", scene: "The same bedroom from the opposite side, keeping furniture, wall colours, windows and layout consistent." },
-  { suffix: "03-study-corner.webp", title: "Study and work corner", timeOfDay: "Calm afternoon, around 2:30 PM", scene: "A desk, chair, task light, shelves and practical charging area in the same accommodation." },
-  { suffix: "04-kitchen-dining.webp", title: "Kitchen and dining", timeOfDay: "Bright late afternoon, around 4:30 PM", scene: "A tidy shared kitchen and compact dining area with clean counters and ordinary appliances." },
-  { suffix: "05-bathroom.webp", title: "Bathroom and wash area", timeOfDay: "Neutral daylight, around 11:00 AM", scene: "A clean, modest bathroom photographed respectfully from the doorway, with no people or personal items." },
-  { suffix: "06-common-area.webp", title: "Common area and approach", timeOfDay: "Warm early evening, around 5:15 PM", scene: "A generic shared lounge, corridor or building approach. No readable house numbers, street signs or identifiable landmarks." },
+  {
+    fileName: "01_bedroom_main.webp",
+    title: "Main bedroom view",
+    timeOfDay: "Soft morning light, around 8:00 AM",
+    scene: "A wide view of the main sleeping room, showing the full bed arrangement, windows, storage and walking space.",
+  },
+  {
+    fileName: "02_bedroom_reverse.webp",
+    title: "Bedroom reverse angle",
+    timeOfDay: "Late morning, around 10:30 AM",
+    scene: "The same bedroom from the opposite side, keeping furniture, wall colours, windows and layout consistent.",
+  },
+  {
+    fileName: "03_study_corner.webp",
+    title: "Study and work corner",
+    timeOfDay: "Calm afternoon, around 2:30 PM",
+    scene: "A desk, chair, task light, shelves and practical charging area in the same accommodation.",
+  },
+  {
+    fileName: "04_kitchen_dining.webp",
+    title: "Kitchen and dining",
+    timeOfDay: "Bright late afternoon, around 4:30 PM",
+    scene: "A tidy shared kitchen and compact dining area with clean counters and ordinary appliances.",
+  },
+  {
+    fileName: "05_bathroom.webp",
+    title: "Bathroom and wash area",
+    timeOfDay: "Neutral daylight, around 11:00 AM",
+    scene: "A clean, modest bathroom photographed respectfully from the doorway, with no people or personal items.",
+  },
+  {
+    fileName: "06_common_area.webp",
+    title: "Common area and approach",
+    timeOfDay: "Warm early evening, around 5:15 PM",
+    scene: "A generic shared lounge, corridor or building approach. No readable house numbers, street signs or identifiable landmarks.",
+  },
 ] as const;
 
+const folderBySlug: Record<string, string> = {
+  "greenline-student-pg": "01_greenline_student_pg",
+  "lakeview-study-pg": "02_lakeview_study_pg",
+  "courtyard-shared-pg": "03_courtyard_shared_pg",
+  "maple-shared-flat": "04_maple_shared_flat",
+  "cedar-lane-flat": "05_cedar_lane_student_flat",
+  "urban-nest-apartment": "06_urban_nest_apartment",
+  "northstar-residential-mess": "07_northstar_residential_mess",
+  "citylight-student-mess": "08_citylight_student_mess",
+  "bidhannagar-riverside-mess": "09_bidhannagar_riverside_mess",
+};
+
+const greenlineApprovedFiles = new Set([
+  "01_bedroom_main.webp",
+  "03_study_corner.webp",
+  "04_kitchen_dining.webp",
+  "05_bathroom.webp",
+  "06_common_area.webp",
+]);
+
 function buildPhotoPlan(slug: string): PilotPhotoPlan[] {
+  const folder = folderBySlug[slug];
+
   return photoAngles.map((angle) => ({
-    fileName: `/pilot/listings/${slug}/${angle.suffix}`,
+    fileName: `/pilot/listings/${folder}/${angle.fileName}`,
     title: angle.title,
     timeOfDay: angle.timeOfDay,
     scene: angle.scene,
+    isAvailable:
+      slug === "greenline-student-pg" &&
+      greenlineApprovedFiles.has(angle.fileName),
   }));
 }
 
-function listing(item: Omit<PilotListing, "city" | "hostLabel" | "photos">): PilotListing {
+function listing(
+  item: Omit<PilotListing, "city" | "hostLabel" | "photos">,
+): PilotListing {
   return {
     ...item,
     city: "Kolkata",
