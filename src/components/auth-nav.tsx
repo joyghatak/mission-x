@@ -2,7 +2,7 @@ import "server-only";
 
 import { createClient } from "@/lib/supabase/server";
 import { SiteHeader } from "@/components/layout/site-header";
-import type { UserSessionSummary } from "@/types/marketplace";
+import type { UserSessionSummary } from "@/types/session";
 
 export default async function AuthNav() {
   const supabase = await createClient();

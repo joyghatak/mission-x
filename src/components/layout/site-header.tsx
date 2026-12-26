@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { signOutAction } from "@/app/auth/actions";
-import type { UserSessionSummary } from "@/types/marketplace";
+import type { UserSessionSummary } from "@/types/session";
 
 const navItems = [
   { href: "/search", label: "Find a stay" },
