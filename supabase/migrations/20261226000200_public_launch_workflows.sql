@@ -460,5 +460,7 @@ create policy inquiries_owner_status_update
 -- SECURITY DEFINER workflows. Direct table writes could otherwise alter
 -- publication_status even when the UI does not expose that field.
 revoke insert, update on public.properties from authenticated;
+drop policy if exists properties_owner_insert_draft on public.properties;
+drop policy if exists properties_owner_or_admin_update on public.properties;
 
 commit;
