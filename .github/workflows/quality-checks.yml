@@ -1,0 +1,41 @@
+name: Mission X quality checks
+
+on:
+  push:
+    branches:
+      - feat/mission-x-visual-redesign
+  pull_request:
+    branches:
+      - feat/database-test-lab
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Lint, types and production build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Check TypeScript
+        run: npx tsc --noEmit
+
+      - name: Build production application
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci_placeholder_only

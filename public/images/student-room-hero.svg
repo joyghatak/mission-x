@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1050" role="img" aria-labelledby="title desc">
+<title id="title">A welcoming shared student room</title>
+<desc id="desc">A warm, modern shared bedroom with two beds, a study desk, plants and a bright city-facing window.</desc>
+<defs>
+  <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3eee2"/><stop offset="1" stop-color="#e4e9dc"/></linearGradient>
+  <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c99e70"/><stop offset="1" stop-color="#a9784f"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b8d8e2"/><stop offset="1" stop-color="#e9e4ce"/></linearGradient>
+  <linearGradient id="linen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eef0e5"/><stop offset="1" stop-color="#cbd8c3"/></linearGradient>
+  <linearGradient id="greenLinen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#718b69"/><stop offset="1" stop-color="#3e604f"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="22"/><feOffset dy="18"/><feComponentTransfer><feFuncA type="linear" slope=".20"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="soft"><feGaussianBlur stdDeviation="24"/></filter>
+</defs>
+<rect width="1440" height="1050" fill="#e7e9dc"/>
+<rect width="1440" height="770" fill="url(#wall)"/>
+<rect x="555" y="0" width="885" height="760" fill="#dfe8d6"/>
+<path d="M0 0H1440V70H0Z" fill="#fff" opacity=".22"/>
+<ellipse cx="1190" cy="270" rx="300" ry="270" fill="#f9e5bb" opacity=".38" filter="url(#soft)"/>
+<rect y="740" width="1440" height="310" fill="url(#floor)"/>
+<path d="M0 790H1440M0 900H1440M0 1010H1440" stroke="#8e6140" stroke-opacity=".3" stroke-width="5"/>
+<path d="M230 740L360 1050M520 740L610 1050M850 740L820 1050M1150 740L1080 1050" stroke="#7e583c" stroke-opacity=".18" stroke-width="4"/>
+<!-- window -->
+<rect x="780" y="105" width="535" height="445" rx="12" fill="#fff" opacity=".9" filter="url(#shadow)"/>
+<rect x="802" y="127" width="491" height="401" rx="4" fill="url(#glass)"/>
+<circle cx="1192" cy="206" r="62" fill="#f7dfa9" opacity=".85"/>
+<path d="M803 390L900 310L995 373L1082 286L1180 372L1293 288V528H803Z" fill="#8ba99c" opacity=".75"/>
+<path d="M803 434L910 365L1000 415L1100 347L1198 422L1293 370V528H803Z" fill="#668879" opacity=".55"/>
+<g fill="#f8f6ed" opacity=".65">
+  <rect x="855" y="390" width="38" height="77"/><rect x="910" y="365" width="55" height="102"/>
+  <rect x="1034" y="397" width="51" height="70"/><rect x="1121" y="379" width="34" height="88"/>
+  <rect x="1201" y="390" width="55" height="77"/>
+</g>
+<path d="M1048 127V528M802 325H1293" stroke="#fff" stroke-width="13" opacity=".95"/>
+<path d="M755 93Q780 80 808 102V580Q782 604 755 584Z" fill="#697d65"/>
+<path d="M1298 95Q1338 78 1360 108V582Q1332 601 1298 580Z" fill="#697d65"/>
+<path d="M767 100V570M1347 102V571" stroke="#526952" stroke-width="7" opacity=".5"/>
+<!-- wall shelf -->
+<rect x="78" y="200" width="430" height="20" rx="8" fill="#a8754d"/>
+<path d="M98 218H493" stroke="#7c543a" stroke-width="5"/>
+<g>
+  <rect x="119" y="125" width="25" height="75" rx="7" fill="#66836c"/>
+  <path d="M131 128C90 104 103 63 135 87C153 50 182 82 157 118C185 92 208 129 161 146Z" fill="#6d8b65"/>
+  <path d="M132 135L132 194" stroke="#466750" stroke-width="5"/>
+  <rect x="282" y="151" width="40" height="48" rx="4" fill="#bd8156"/>
+  <rect x="290" y="159" width="24" height="32" fill="#e8d9bd"/>
+  <rect x="365" y="139" width="35" height="60" rx="3" fill="#627f6e"/>
+  <path d="M374 149H391M374 159H391M374 169H391" stroke="#dce6d6" stroke-width="3"/>
+  <path d="M443 198V145L467 118L491 145V198Z" fill="#d2a878"/>
+</g>
+<!-- framed art -->
+<g filter="url(#shadow)">
+  <rect x="545" y="180" width="110" height="164" rx="5" fill="#fbf7ed"/>
+  <rect x="557" y="192" width="86" height="140" fill="#e6e9da"/>
+  <path d="M600 313C587 272 576 247 590 215C612 250 612 277 600 313Z" fill="#688b69"/>
+  <path d="M600 314L600 226M600 267L578 249M601 283L622 260" stroke="#466d51" stroke-width="5" fill="none"/>
+  <rect x="675" y="180" width="110" height="164" rx="5" fill="#fbf7ed"/>
+  <rect x="687" y="192" width="86" height="140" fill="#eee5d4"/>
+  <path d="M730 314V214M730 240C698 245 705 280 730 278C755 280 762 245 730 240Z" fill="#bd8053"/>
+</g>
+<!-- desk -->
+<rect x="60" y="575" width="555" height="36" rx="8" fill="#a9754c" filter="url(#shadow)"/>
+<rect x="88" y="606" width="30" height="200" fill="#815a3d"/>
+<rect x="556" y="606" width="30" height="200" fill="#815a3d"/>
+<rect x="142" y="508" width="180" height="68" rx="8" fill="#bf8e62"/>
+<rect x="160" y="475" width="145" height="35" rx="7" fill="#253b36"/>
+<rect x="170" y="483" width="125" height="20" rx="3" fill="#7caaa1"/>
+<path d="M205 509L250 527L295 509" stroke="#493f33" stroke-width="4" fill="none"/>
+<!-- desk lamp -->
+<path d="M440 575L465 444L493 397" stroke="#2f3d37" stroke-width="11" stroke-linecap="round" fill="none"/>
+<path d="M472 404L445 361Q494 324 548 374L509 413Z" fill="#263d35"/>
+<ellipse cx="496" cy="415" rx="52" ry="13" fill="#f9d48c" opacity=".55"/>
+<circle cx="440" cy="574" r="18" fill="#31443a"/>
+<!-- plant on desk -->
+<rect x="365" y="528" width="52" height="48" rx="6" fill="#bb825c"/>
+<path d="M391 529C350 478 363 443 390 466C407 423 440 455 406 502C448 473 463 509 408 537Z" fill="#527b5e"/>
+<path d="M391 531L393 463M393 503L373 480M398 513L426 487" stroke="#37634b" stroke-width="4" fill="none"/>
+<!-- rug -->
+<ellipse cx="833" cy="900" rx="380" ry="110" fill="#d6d0c0" opacity=".7"/>
+<ellipse cx="833" cy="900" rx="335" ry="85" fill="#e9e3d4" opacity=".8"/>
+<path d="M545 900H1120" stroke="#c2b8a4" stroke-width="4" opacity=".45"/>
+<!-- left bed frame -->
+<g filter="url(#shadow)">
+  <rect x="305" y="645" width="485" height="248" rx="22" fill="#a9754c"/>
+  <rect x="325" y="628" width="450" height="194" rx="24" fill="#f3efe3"/>
+  <path d="M325 750Q550 706 775 750V866H325Z" fill="url(#greenLinen)"/>
+  <path d="M335 772Q520 728 765 772" stroke="#92a38a" stroke-width="4" fill="none"/>
+  <path d="M344 810Q515 775 763 811" stroke="#90a48d" stroke-width="3" fill="none" opacity=".7"/>
+  <rect x="351" y="648" width="165" height="82" rx="22" fill="#fbf7ed"/>
+  <rect x="529" y="648" width="165" height="82" rx="22" fill="#e5e9dc"/>
+  <rect x="570" y="722" width="150" height="85" rx="18" fill="#d9dfd1"/>
+  <path d="M590 730L680 795" stroke="#c0cdbb" stroke-width="5"/>
+</g>
+<!-- right bed -->
+<g filter="url(#shadow)">
+  <rect x="865" y="655" width="500" height="246" rx="22" fill="#a9754c"/>
+  <rect x="884" y="637" width="464" height="196" rx="24" fill="#f2eee4"/>
+  <path d="M884 750Q1110 710 1348 750V875H884Z" fill="url(#linen)"/>
+  <path d="M900 782Q1118 740 1330 783M900 823Q1110 785 1330 824" stroke="#b9c6b5" stroke-width="4" fill="none"/>
+  <rect x="914" y="654" width="170" height="76" rx="20" fill="#fffaf0"/>
+  <rect x="1095" y="654" width="170" height="76" rx="20" fill="#e5e9dc"/>
+  <rect x="1170" y="730" width="150" height="76" rx="18" fill="#dce3d8"/>
+</g>
+<!-- bedside table -->
+<rect x="788" y="757" width="83" height="93" rx="8" fill="#a9754c" filter="url(#shadow)"/>
+<rect x="796" y="772" width="67" height="25" rx="3" fill="#c89567"/>
+<circle cx="839" cy="813" r="17" fill="#f4efe2"/>
+<circle cx="839" cy="813" r="11" fill="none" stroke="#42564a" stroke-width="2"/>
+<path d="M839 813V805M839 813L846 816" stroke="#42564a" stroke-width="2" stroke-linecap="round"/>
+<!-- plant floor -->
+<rect x="125" y="683" width="74" height="80" rx="10" fill="#bd8158"/>
+<path d="M164 688C100 619 123 572 162 610C184 553 231 601 178 652C230 621 246 672 176 701Z" fill="#527d5d"/>
+<path d="M164 692L169 602M167 651L137 618M172 666L204 632" stroke="#3e684d" stroke-width="5" fill="none"/>
+<ellipse cx="164" cy="760" rx="37" ry="10" fill="#895b40"/>
+<!-- soft sunlight -->
+<path d="M830 530L1050 530L800 820L620 820Z" fill="#fff1cb" opacity=".18"/>
+<path d="M1040 530L1290 530L1220 820L940 820Z" fill="#fff1cb" opacity=".13"/>
+<rect x="0" y="0" width="1440" height="1050" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="22"/>
+</svg>
